@@ -28,41 +28,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -84,7 +49,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-574f58f4068bb8f43535e6e9c10c5508.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -167,7 +132,7 @@ cookieconsent.run({
 #title-block-header .quarto-title-meta .date {
   font-size: .82rem;
   color: #536477;
-  margin-bottom: 0;
+            margin-bottom: 0;
 }
 </style>
 
@@ -372,17 +337,6 @@ FV_2 &amp;= 105{,}000(1.05) \\
 \]</span></p>
 <p>ลองดูว่าดอกเบี้ยในแต่ละปีเปลี่ยนไปอย่างไร</p>
 <div class="cell">
-<details class="code-fold">
-<summary>ดูวิธีคำนวณด้วย R</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">100000</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>year <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>opening <span class="ot">&lt;-</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> r)<span class="sc">^</span>(year <span class="sc">-</span> <span class="dv">1</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>money <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">formatC</span>(<span class="fu">round</span>(x <span class="sc">+</span> <span class="fl">1e-9</span>, <span class="dv">2</span>), <span class="at">format =</span> <span class="st">"f"</span>, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">big.mark =</span> <span class="st">","</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">cbind</span>(year, <span class="fu">money</span>(opening), <span class="fu">money</span>(opening<span class="sc">*</span>r), <span class="fu">money</span>(opening<span class="sc">*</span>(<span class="dv">1</span><span class="sc">+</span>r))),</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"ปีที่"</span>, <span class="st">"ต้นปี (บาท)"</span>, <span class="st">"ดอกเบี้ย (บาท)"</span>, <span class="st">"ปลายปี (บาท)"</span>),</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">align =</span> <span class="st">"rrrr"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <thead>
@@ -441,20 +395,6 @@ FV_2 &amp;= 105{,}000(1.05) \\
 <h2 data-number="3" class="anchored" data-anchor-id="ผลตอบแทนตางกนปละ-2-จดเปอรเซนต-มผลแคไหน"><span class="header-section-number">3</span> ผลตอบแทนต่างกันปีละ 2 จุดเปอร์เซ็นต์ มีผลแค่ไหน?</h2>
 <p>ลองลงทุนด้วยเงินตั้งต้น 100,000 บาทเท่ากันเป็นเวลา 30 ปี โดยไม่เติมเงินระหว่างทาง และนำผลตอบแทนกลับไปลงทุนทั้งหมด</p>
 <div class="cell">
-<details class="code-fold">
-<summary>ดูวิธีคำนวณด้วย R</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>years <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">30</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>rates <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">01</span>, .<span class="dv">03</span>, .<span class="dv">05</span>, .<span class="dv">07</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>fv <span class="ot">&lt;-</span> <span class="fu">outer</span>(years, rates, <span class="cf">function</span>(t, i) <span class="dv">100000</span> <span class="sc">*</span> (<span class="dv">1</span><span class="sc">+</span>i)<span class="sc">^</span>t)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#58677A"</span>, <span class="st">"#007B70"</span>, <span class="st">"#2257B0"</span>, <span class="st">"#BC4D0D"</span>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">1</span>,<span class="dv">1</span>), <span class="at">las=</span><span class="dv">1</span>, <span class="at">bty=</span><span class="st">"n"</span>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">matplot</span>(years, fv<span class="sc">/</span><span class="dv">1000</span>, <span class="at">type=</span><span class="st">"n"</span>, <span class="at">ylim=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">800</span>),</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab=</span><span class="st">"Year"</span>, <span class="at">ylab=</span><span class="st">"THB (thousands)"</span>)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h=</span><span class="fu">seq</span>(<span class="dv">0</span>,<span class="dv">800</span>,<span class="dv">200</span>), <span class="at">col=</span><span class="st">"#E1E7ED"</span>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">matlines</span>(years, fv<span class="sc">/</span><span class="dv">1000</span>, <span class="at">col=</span>cols, <span class="at">lty=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">lwd=</span><span class="dv">3</span>)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="fu">paste0</span>(rates<span class="sc">*</span><span class="dv">100</span>,<span class="st">"%"</span>), <span class="at">col=</span>cols,</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">lty=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">lwd=</span><span class="dv">3</span>, <span class="at">bty=</span><span class="st">"n"</span>, <span class="at">ncol=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output-display">
 <div id="fig-growth" class="quarto-float quarto-figure quarto-figure-center anchored" alt="ปีที่ 30 เงินลงทุนที่ได้ 7% โตเป็น 761,226 บาท ส่วนที่ได้ 5% โตเป็น 432,194 บาท">
 <figure class="quarto-float quarto-float-fig figure">
@@ -470,12 +410,6 @@ Figure&nbsp;1: มูลค่าเงินลงทุน 100,000 บาท �
 </div>
 <p>แกนตั้งแสดงมูลค่าเป็นพันบาท ลองดูเส้น 5% กับ 7% ในช่วงแรก ทั้งสองเส้นอยู่ใกล้กันมาก แต่พอผ่านไปสักพัก ระยะห่างเริ่มเห็นได้ชัดขึ้น</p>
 <div class="cell">
-<details class="code-fold">
-<summary>ดูวิธีคำนวณด้วย R</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>keep <span class="ot">&lt;-</span> years <span class="sc">%%</span> <span class="dv">5</span> <span class="sc">==</span> <span class="dv">0</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">cbind</span>(years[keep], <span class="fu">format</span>(<span class="fu">round</span>(fv[keep,]), <span class="at">big.mark=</span><span class="st">","</span>, <span class="at">trim=</span><span class="cn">TRUE</span>)),</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names=</span><span class="fu">c</span>(<span class="st">"ปีที่"</span>, <span class="st">"1%"</span>, <span class="st">"3%"</span>, <span class="st">"5%"</span>, <span class="st">"7%"</span>), <span class="at">align=</span><span class="st">"rrrrr"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <thead>
@@ -566,14 +500,6 @@ DF_n=\frac{1}{(1+r)^n}
 \qquad PV=FV\times DF_n
 \]</span></p>
 <div class="cell">
-<details class="code-fold">
-<summary>ดูวิธีคำนวณด้วย R</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">/</span>(<span class="dv">1</span><span class="fl">+.05</span>)<span class="sc">^</span>n</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">cbind</span>(n, <span class="fu">sprintf</span>(<span class="st">"%.6f"</span>, df), <span class="fu">money</span>(<span class="dv">100000</span><span class="sc">*</span>df)),</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names=</span><span class="fu">c</span>(<span class="st">"จำนวนปีที่รอ"</span>, <span class="st">"Discount Factor"</span>, <span class="st">"มูลค่าปัจจุบัน (บาท)"</span>),</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">align=</span><span class="st">"rrr"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <thead>
@@ -641,19 +567,6 @@ DF_n=\frac{1}{(1+r)^n}
 <h2 data-number="5" class="anchored" data-anchor-id="ทำไมอตราคดลดสงขน-มลคาปจจบนจงลดลง"><span class="header-section-number">5</span> ทำไมอัตราคิดลดสูงขึ้น มูลค่าปัจจุบันจึงลดลง?</h2>
 <p>สมมติว่าต้องการเงิน 100,000 บาทในอีก 10 ปี ถ้าฝากเงินแล้วไม่ได้ดอกเบี้ยเลย วันนี้เราต้องเตรียมเงินเต็ม 100,000 บาท แต่ถ้าได้ดอกเบี้ย 5% ต่อปี เราเตรียมเพียง 61,391.33 บาทก็พอ เพราะดอกเบี้ยที่ได้รับตลอดสิบปีจะช่วยเติมส่วนที่เหลือให้ครบ</p>
 <div class="cell">
-<details class="code-fold">
-<summary>ดูวิธีคำนวณด้วย R</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>rate <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>,.<span class="dv">08</span>,.<span class="dv">0005</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>term <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">5</span>,<span class="dv">10</span>,<span class="dv">20</span>)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>pv <span class="ot">&lt;-</span> <span class="fu">outer</span>(rate, term, <span class="cf">function</span>(i,t) <span class="dv">100000</span><span class="sc">/</span>(<span class="dv">1</span><span class="sc">+</span>i)<span class="sc">^</span>t)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">1</span>,<span class="dv">1</span>), <span class="at">las=</span><span class="dv">1</span>, <span class="at">bty=</span><span class="st">"n"</span>)</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">matplot</span>(rate<span class="sc">*</span><span class="dv">100</span>, pv<span class="sc">/</span><span class="dv">1000</span>, <span class="at">type=</span><span class="st">"n"</span>, <span class="at">ylim=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">105</span>),</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab=</span><span class="st">"Discount rate (%)"</span>, <span class="at">ylab=</span><span class="st">"THB (thousands)"</span>)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h=</span><span class="fu">seq</span>(<span class="dv">0</span>,<span class="dv">100</span>,<span class="dv">20</span>), <span class="at">col=</span><span class="st">"#E1E7ED"</span>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">matlines</span>(rate<span class="sc">*</span><span class="dv">100</span>, pv<span class="sc">/</span><span class="dv">1000</span>, <span class="at">col=</span>cols, <span class="at">lty=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">lwd=</span><span class="dv">3</span>)</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"bottomleft"</span>, <span class="fu">c</span>(<span class="st">"1 year"</span>,<span class="st">"5 years"</span>,<span class="st">"10 years"</span>,<span class="st">"20 years"</span>),</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">col=</span>cols, <span class="at">lwd=</span><span class="dv">3</span>, <span class="at">lty=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">bty=</span><span class="st">"n"</span>, <span class="at">ncol=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output-display">
 <div id="fig-pv" class="quarto-float quarto-figure quarto-figure-center anchored" alt="เส้นมูลค่าปัจจุบันลาดลงเมื่ออัตราคิดลดสูงขึ้น เส้น 20 ปีโค้งชัดกว่าเส้น 1 ปี">
 <figure class="quarto-float quarto-float-fig figure">
@@ -703,15 +616,6 @@ Figure&nbsp;2: มูลค่าปัจจุบันของเงิน 1
 <p>กลับมาที่คำถามแรกกันครับ เราจะรับ 100,000 บาทวันนี้ หรือรอรับ 105,000 บาทปีหน้า?</p>
 <p>คราวนี้ลองเอาเงินทั้งสองก้อนมาเทียบกัน <strong>ณ วันนี้</strong> เงินที่รับได้ทันทีมีมูลค่า 100,000 บาทอยู่แล้ว เราจึงคิดลดเฉพาะเงิน 105,000 บาทที่ต้องรอ</p>
 <div class="cell">
-<details class="code-fold">
-<summary>ดูวิธีคำนวณด้วย R</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>i <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">5</span>,<span class="dv">7</span>,<span class="dv">9</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>today <span class="ot">&lt;-</span> <span class="dv">105000</span><span class="sc">/</span>(<span class="dv">1</span><span class="sc">+</span>i<span class="sc">/</span><span class="dv">100</span>)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>choice <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(i <span class="sc">&lt;</span> <span class="dv">5</span>, <span class="st">"รอหนึ่งปี"</span>, <span class="fu">ifelse</span>(i <span class="sc">&gt;</span> <span class="dv">5</span>, <span class="st">"รับวันนี้"</span>, <span class="st">"เท่ากัน"</span>))</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">cbind</span>(<span class="fu">paste0</span>(i,<span class="st">"%"</span>), <span class="fu">money</span>(today), choice),</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names=</span><span class="fu">c</span>(<span class="st">"ผลตอบแทนทางเลือก"</span>, <span class="st">"มูลค่าวันนี้ของ 105,000 บาทปีหน้า"</span>, <span class="st">"ทางเลือกที่คุ้มกว่า"</span>),</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">align=</span><span class="st">"rrl"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <thead>
