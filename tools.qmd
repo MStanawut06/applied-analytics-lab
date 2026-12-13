@@ -22,6 +22,7 @@ calculator <- function(slug, id) {
   x[hit:(end-1L)]
 }
 widgets <- list(
+  "loan" = calculator("mortgage-and-bonds", "loan5"),
   "savings" = calculator("multiple-cash-flows", "ann4"),
   "future" = calculator("time-value-of-money", "tvm-demo"),
   "ear" = calculator("effective-interest-rate", "ear-lab"),
@@ -32,7 +33,7 @@ template <- strsplit(r"---(<style>
 #aal *{box-sizing:border-box}
 #aal .tag{font:bold 12px system-ui;letter-spacing:2px;color:#08736e}
 #aal h1{font-size:clamp(1.85rem,5vw,2.6rem);margin:.4em 0 .65em;color:inherit}
-#aal nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.8rem}
+#aal nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:1.8rem}
 #aal nav a{padding:16px 10px;display:flex;align-items:center;flex-direction:column;gap:8px;border-radius:12px;border:1px solid #bcd5d3;color:#173047;text-decoration:none;font-weight:600;text-align:center}
 #aal nav a:hover{background:#ecf7f5}
 #aal nav a[aria-current]{background:#173047;color:white;border-color:#173047}
@@ -53,7 +54,11 @@ template <- strsplit(r"---(<style>
 <a href="#future" aria-controls="calc-future"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l6-6 4 3 8-10m-7 0h7v7"/></svg>เงินก้อน</a>
 <a href="#ear" aria-controls="calc-ear"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M9 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M19 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>เทียบดอกเบี้ย</a>
 <a href="#continuous" aria-controls="calc-continuous"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-.01 0M12 7v5l4 2"/></svg>ทบต้นต่อเนื่อง</a>
+<a href="#loan" aria-controls="calc-loan"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 11L12 2L22 11M5 9V21H10V14H14V21H19V9"/></svg>ผ่อนบ้าน</a>
 </nav>
+<div role="region" aria-label="ผ่อนบ้าน" id="calc-loan"><h2>ผ่อนบ้านและโปะเพิ่มรายเดือน</h2>
+@@loan@@
+<a class="read" href="posts/mortgage-and-bonds/#home-loan">อ่านบทความ EP05 →</a></div>
 <div role="region" aria-label="ออมรายเดือน" id="calc-savings"><h2>วางแผนเงินออมรายเดือน</h2><p>ฝากเดือนละเท่าไรถึงจะถึงเป้า? ลองเปลี่ยนยอดฝากและเทียบการฝากต้นเดือนกับปลายเดือน</p>
 @@savings@@
 <a class="read" href="posts/multiple-cash-flows/">อ่านที่มาของสูตรและตัวอย่าง →</a></div>
