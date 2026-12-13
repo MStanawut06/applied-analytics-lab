@@ -1,6 +1,9 @@
 ---
 title: "ทำความรู้จักมูลค่าของเงินตามเวลา"
+series: "Financial Mathematics"
+episode: 1
 subtitle: "Time Value of Money"
+image: cover.png
 description: "รับ 100,000 บาทวันนี้ หรือรอรับ 105,000 บาทปีหน้า? ลองหาคำตอบด้วยดอกเบี้ยทบต้น การคิดลด และเครื่องคำนวณท้ายบท"
 author: "Tanawut Satniyom"
 date: "2026-12-13"

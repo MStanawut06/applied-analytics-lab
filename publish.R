@@ -9,7 +9,7 @@ local({
   git <- function(...) run("git", c(...), TRUE)
   verify <- "googlead414be1f47a14b9.html"
   url <- "https://mstanawut06.github.io/applied-analytics-lab/"
-  files <- c("_quarto.yml", "index.qmd", "about.qmd", "articles.qmd",
+  files <- c("_quarto.yml", "index.qmd", "about.qmd", "articles.qmd", "tools.qmd",
              "styles.css", "posts", verify, "publish.R", ".gitignore")
   if (!all(file.exists(files))) stop("Missing: ", paste(files[!file.exists(files)], collapse=", "))
   if (!identical(git("branch","--show-current"), "main")) stop("Switch to main first.")
@@ -21,7 +21,7 @@ local({
   if (!file.exists(out) || !identical(unname(tools::md5sum(out)),unname(tools::md5sum(verify)))) stop("Check verification file.")
   sitemap <- readLines("_site/sitemap.xml", warn=FALSE)
   if (!any(grepl(url,sitemap,fixed=TRUE))) stop("Check sitemap URL.")
-  pages <- c("index.html","articles.html","about.html",sub("[.]qmd$", ".html",Sys.glob("posts/*/index.qmd")))
+  pages <- c("index.html","articles.html","tools.html","about.html",sub("[.]qmd$", ".html",Sys.glob("posts/*/index.qmd")))
   for (p in pages) {
     html <- readLines(file.path("_site",p),warn=FALSE)
     if (!any(grepl("G-K3B0JMLGBD",html,fixed=TRUE))) stop("Check analytics in ",p)

@@ -81,3 +81,53 @@ h1, h2, h3, h4, h5, h6, .listing-title, .navbar-brand, .navbar .nav-link,
   font-family: "IBM Plex Sans Thai", "Noto Sans Thai", "Leelawadee UI", system-ui, sans-serif;
 }
 main h1, main h2, main h3 { font-weight: 600; }
+
+/* AAL article covers v1 */
+:is(#listing-archive,#archive) .quarto-post {
+  display:grid!important;
+  grid-template-columns:36% minmax(0,1fr);
+  grid-template-areas:"cover title" "cover date" "cover tags" "cover summary";
+  grid-template-rows:auto auto auto 1fr;
+  gap:.45rem 4%; padding:1.55rem 0; margin:0;
+  border:0; border-bottom:1px solid #dbe4e9; border-radius:0;
+  background:transparent; align-items:start;
+}
+:is(#listing-archive,#archive) .quarto-post > .body {display:contents!important}
+:is(#listing-archive,#archive) .quarto-post :is(.thumbnail,.metadata,.listing-title,.listing-categories,.listing-description) {
+  width:100%!important; min-width:0; max-width:none; margin:0!important; padding:0!important;
+}
+:is(#listing-archive,#archive) .quarto-post .thumbnail {
+  grid-area:cover; display:block!important; overflow:hidden; border-radius:10px;
+}
+:is(#listing-archive,#archive) .thumbnail :is(a,p) {display:block; margin:0; padding:0}
+:is(#listing-archive,#archive) .thumbnail img {
+  display:block; width:100%!important; height:auto!important; aspect-ratio:1.91; object-fit:cover;
+  transition:transform .32s ease;
+}
+:is(#listing-archive,#archive) .listing-title {
+  grid-area:title; font-size:clamp(1.18rem,1.65vw,1.45rem); font-weight:700; line-height:1.46; text-wrap:balance;
+}
+:is(#listing-archive,#archive) .listing-title a {color:#173047!important; text-decoration:none}
+:is(#listing-archive,#archive) .listing-title a:is(:hover,:focus-visible){color:#087872!important}
+:is(#listing-archive,#archive) .metadata {grid-area:date; text-align:left; display:block!important}
+:is(#listing-archive,#archive) .metadata :is(a,.listing-date){color:#597081!important;font-size:.84rem;line-height:1.5}
+:is(#listing-archive,#archive) .listing-categories {grid-area:tags; display:flex;flex-wrap:wrap;gap:.38rem}
+:is(#listing-archive,#archive) .listing-categories .listing-category {
+  padding:.18rem .6rem; font-size:.73rem; line-height:1.55; font-weight:600; text-transform:none;
+  margin:0; border:0; border-radius:1rem; color:#04645d; background:#def5f0;
+}
+:is(#listing-archive,#archive) .listing-categories .listing-category:nth-child(even){color:#874015;background:#ffeadc}
+:is(#listing-archive,#archive) .listing-category:hover {text-decoration:underline}
+:is(#listing-archive,#archive) .listing-description {grid-area:summary;line-height:1.72; font-size:.98rem}
+:is(#listing-archive,#archive) .listing-description :is(a,p){color:#425767!important; margin:0}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  :is(#listing-archive,#archive) .quarto-post:hover .thumbnail img {transform:scale(1.045)}
+}
+@media (max-width:767px){
+  :is(#listing-archive,#archive) .quarto-post {
+    grid-template-columns:minmax(0,1fr);grid-template-areas:"cover" "title" "date" "tags" "summary";
+    grid-template-rows:auto; gap:.5rem; padding:1.25rem 0;
+  }
+  :is(#listing-archive,#archive) .quarto-post .thumbnail {margin-bottom:.38rem!important}
+}
+:is(#listing-archive,#archive) .quarto-post .listing-title a {font-weight:700!important}

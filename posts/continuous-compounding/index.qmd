@@ -1,5 +1,8 @@
 ---
+image: cover.png
 title: "จากการทบต้นรายปีสู่การทบต้นแบบต่อเนื่อง"
+series: "Financial Mathematics"
+episode: 3
 subtitle: "Continuous Compounding"
 description: "จากทบต้นวันละครั้งเป็นวินาทีละครั้ง เงินฝาก 100,000 บาทจะเพิ่มอีกเท่าไร? ลองหาคำตอบแล้วดูว่าทำไม 5% กับ 4.879% จึงให้ผลตอบแทนเท่ากันได้"
 author: "Tanawut Satniyom"

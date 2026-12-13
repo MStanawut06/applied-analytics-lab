@@ -1,5 +1,8 @@
 ---
+image: cover.png
 title: "อัตราดอกเบี้ยเท่ากัน ทำไมผลตอบแทนถึงต่างกัน?"
+series: "Financial Mathematics"
+episode: 2
 subtitle: "รู้จัก Nominal Rate และ Effective Annual Rate"
 description: "ฝากเงิน 100,000 บาท ดอกเบี้ย 5% เท่ากัน ทำไมบัญชีหนึ่งได้เงินเพิ่มอีก 116.19 บาท? ลองไล่ดูตั้งแต่ดอกเบี้ยเดือนแรก แล้วลองดูว่า 1.25% ต่อเดือนถูกกว่า 14% ต่อปีจริงไหม"
 author: "Tanawut Satniyom"

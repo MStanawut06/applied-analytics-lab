@@ -3,10 +3,15 @@ title: "บทความทั้งหมด"
 listing:
   id: archive
   contents: "posts/*/index.qmd"
-  sort: "date desc"
+  sort:
+    - "series asc"
+    - "episode asc"
+    - "date desc"
+  field-types:
+    episode: number
   type: default
   fields: [image, title, description, categories, date]
-  image-align: right
+  image-align: left
   categories: true
   filter-ui: true
   sort-ui: [date, title]
@@ -15,3 +20,32 @@ listing:
 
 ::: {#archive}
 :::
+
+<!-- AAL EP v1 -->
+
+```{r}
+#| label: aal-series-labels
+#| echo: false
+#| results: asis
+#| cache: false
+local({
+  cat("\n\n```{=html}\n<style>\n")
+  cat("#listing-archive .thumbnail {position:relative}
+#listing-archive .thumbnail::after {position:absolute;top:16px;left:10px;background:#133047;color:#a9f4e1;border:1px solid #a9f4e1;border-radius:6px;padding:4px 10px;font:bold 14px/1.35 system-ui;letter-spacing:.055em;pointer-events:none;z-index:1}
+#listing-archive .metadata .listing-date::before {font-weight:600;color:#08736e;margin-right:.6em}
+")
+  for(f in Sys.glob("posts/*/index.qmd")){
+    y <- rmarkdown::yaml_front_matter(f)
+    if(is.null(y$episode) || is.null(y$series) || isTRUE(y$draft)) next
+    n <- y$episode
+    if(!is.numeric(n) || length(n)!=1 || !is.finite(n) || n<1 || n!=floor(n)) stop("Invalid episode in ",f)
+    slug <- basename(dirname(f))
+    if(!grepl("^[a-zA-Z0-9_-]+$",slug)) next
+    series <- paste0(sprintf("\\%x ",utf8ToInt(enc2utf8(as.character(y$series)))),collapse="")
+    sel <- sprintf('#listing-archive .quarto-post:has(a:is([href$="posts/%s/index.html"],[href$="posts/%s/"]))',slug,slug)
+    cat(sprintf('%s .thumbnail::after {content:"EP%02d"}\n',sel,as.integer(n)))
+    if(!y$series %in% unlist(y$categories)) cat(sprintf('%s .listing-date::before {content:"%s"}\n',sel,series))
+  }
+  cat("</style>\n```\n\n")
+})
+```

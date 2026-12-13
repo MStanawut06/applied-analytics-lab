@@ -1,5 +1,8 @@
 ---
+image: cover.png
 title: "การประเมินมูลค่ากระแสเงินสดหลายงวด"
+series: "Financial Mathematics"
+episode: 4
 subtitle: "จาก Perpetuity และ Annuity สู่การวางแผนฝากเงินรายเดือน"
 description: "ถ้าอยากให้ทุนการศึกษาปีละ 5,000 บาทตลอดไป วันนี้ต้องมีเงินเท่าไร? จากคำถามนี้ ลองหาสูตรที่ช่วยเราคำนวณเงินฝากเดือนละ 5,000 บาทในอีก 10 ปีข้างหน้า"
 author: "Tanawut Satniyom"

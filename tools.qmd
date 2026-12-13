@@ -1,0 +1,89 @@
+---
+title: "เครื่องคำนวณการเงิน"
+title-block-style: none
+toc: false
+page-layout: full
+execute:
+  echo: false
+  cache: false
+  freeze: false
+---
+
+```{r}
+#| results: asis
+calculator <- function(slug, id) {
+  f <- file.path("posts",slug,"index.qmd")
+  x <- readLines(f, encoding="UTF-8",warn=FALSE)
+  hit <- grep(paste0('<div id="',id,'"'),x,fixed=TRUE)
+  if(length(hit)!=1L) stop("Check calculator in ",f)
+  fences <- which(trimws(x)=="```")
+  end <- fences[fences>hit][1]
+  if(is.na(end)) stop("Missing closing fence in ",f)
+  x[hit:(end-1L)]
+}
+widgets <- list(
+  "savings" = calculator("multiple-cash-flows", "ann4"),
+  "future" = calculator("time-value-of-money", "tvm-demo"),
+  "ear" = calculator("effective-interest-rate", "ear-lab"),
+  "continuous" = calculator("continuous-compounding", "cc-lab")
+)
+template <- strsplit(r"---(<style>
+#aal{color:#173047;max-width:1000px;margin:auto;line-height:1.65}
+#aal *{box-sizing:border-box}
+#aal .tag{font:bold 12px system-ui;letter-spacing:2px;color:#08736e}
+#aal h1{font-size:clamp(1.85rem,5vw,2.6rem);margin:.4em 0 .65em;color:inherit}
+#aal nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.8rem}
+#aal nav a{padding:16px 10px;display:flex;align-items:center;flex-direction:column;gap:8px;border-radius:12px;border:1px solid #bcd5d3;color:#173047;text-decoration:none;font-weight:600;text-align:center}
+#aal nav a:hover{background:#ecf7f5}
+#aal nav a[aria-current]{background:#173047;color:white;border-color:#173047}
+#aal nav a[aria-current] svg{color:#8fe0d5}
+#aal svg{color:#07776f}
+#aal h2{border:0;padding:0;margin:0;font-size:1.45rem;color:inherit}
+#aal p{margin:.5rem 0 1rem}
+#aal .read{display:inline-block;color:#086b65;margin:1rem 0;text-underline-offset:4px}
+#aal label,#aal select,#aal input{min-width:0;max-width:100%}
+#aal button,#aal input,#aal select{min-height:44px}
+#aal output{font-variant-numeric:tabular-nums}
+#aal [hidden]{display:none!important}
+@media(max-width:720px){#aal nav{grid-template-columns:repeat(2,1fr);gap:7px}#aal nav a{font-size:16px;padding:12px 3px}#aal input,#aal select{font-size:16px!important}#aal .pair,#aal .grid4,#aal .inputs,#aal .fields{grid-template-columns:1fr!important}}
+</style>
+<div id="aal" lang="th"><div class="tag">TOOLS / FINANCE</div><h1>เครื่องคำนวณการเงิน</h1>
+<nav aria-label="เลือกเครื่องคำนวณ">
+<a href="#savings" aria-controls="calc-savings"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M6 14v-3m6 3V8m6 6V4"/></svg>ออมรายเดือน</a>
+<a href="#future" aria-controls="calc-future"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l6-6 4 3 8-10m-7 0h7v7"/></svg>เงินก้อน</a>
+<a href="#ear" aria-controls="calc-ear"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M9 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M19 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>เทียบดอกเบี้ย</a>
+<a href="#continuous" aria-controls="calc-continuous"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-.01 0M12 7v5l4 2"/></svg>ทบต้นต่อเนื่อง</a>
+</nav>
+<div role="region" aria-label="ออมรายเดือน" id="calc-savings"><h2>วางแผนเงินออมรายเดือน</h2><p>ฝากเดือนละเท่าไรถึงจะถึงเป้า? ลองเปลี่ยนยอดฝากและเทียบการฝากต้นเดือนกับปลายเดือน</p>
+@@savings@@
+<a class="read" href="posts/multiple-cash-flows/">อ่านที่มาของสูตรและตัวอย่าง →</a></div>
+<div role="region" aria-label="เงินก้อน" id="calc-future"><h2>เงินก้อนนี้จะโตเป็นเท่าไร?</h2><p>คำนวณยอดเงินและดอกเบี้ยสะสมเมื่อทบต้นปีละครั้ง โดยไม่มีการฝากเพิ่มหรือถอนระหว่างทาง</p>
+@@future@@
+<a class="read" href="posts/time-value-of-money/">อ่านที่มาของสูตรและตัวอย่าง →</a></div>
+<div role="region" aria-label="เทียบดอกเบี้ย" id="calc-ear"><h2>เปรียบเทียบดอกเบี้ย 2 บัญชี</h2><p>เปรียบเทียบยอดเงินเมื่อครบปีและอัตราผลตอบแทนต่อปี (EAR) เมื่อแต่ละบัญชีทบต้นต่างกัน</p>
+@@ear@@
+<a class="read" href="posts/effective-interest-rate/">อ่านที่มาของสูตรและตัวอย่าง →</a></div>
+<div role="region" aria-label="ทบต้นต่อเนื่อง" id="calc-continuous"><h2>ทบต้นถี่ขึ้น ได้เพิ่มเท่าไร?</h2><p>เทียบยอดเงินในหนึ่งปีระหว่างการทบต้นตามรอบที่เลือกกับการทบต้นแบบต่อเนื่อง</p>
+@@continuous@@
+<a class="read" href="posts/continuous-compounding/">อ่านที่มาของสูตรและตัวอย่าง →</a></div>
+</div>
+<script>
+(()=>{
+ const links=[...document.querySelectorAll('#aal nav a')];
+ function select(){
+ const active=links.find(a=>a.hash===location.hash)||links[0];
+ links.forEach(a=>{
+ document.getElementById(a.getAttribute('aria-controls')).hidden=a!==active;
+ if(a===active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+ });
+ }
+ window.addEventListener('hashchange',select);select();
+})();
+</script>)---", "\n", fixed=TRUE)[[1]]
+cat("\n\n```{=html}\n")
+for (line in template) {
+  if(startsWith(line,"@@")) line <- widgets[[gsub("@@","",line,fixed=TRUE)]]
+  cat(line,sep="\n")
+}
+cat("```\n\n")
+```

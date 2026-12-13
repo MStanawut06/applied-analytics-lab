@@ -18,6 +18,8 @@ website:
         text: Home
       - href: articles.qmd
         text: Articles
+      - href: tools.qmd
+        text: Tools
       - href: about.qmd
         text: About Me
   page-footer: "Applied Analytics Lab · Personal knowledge project"
