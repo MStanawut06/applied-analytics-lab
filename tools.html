@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>เครื่องคำนวณการเงิน – Applied Analytics Lab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/cookie-consent/cookie-consent.js"></script>
+<link href="site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-32643bc00688b413a4b4dac13675c875.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-K3B0JMLGBD"></script>
+
+<script type="text/plain" cookie-consent="tracking">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-K3B0JMLGBD', { 'anonymize_ip': true});
+</script>
+
+<script type="text/javascript" charset="UTF-8">
+document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({
+  "notice_banner_type":"headline",
+  "consent_type":"express",
+  "palette":"light",
+  "language":"en",
+  "page_load_consent_levels":["strictly-necessary"],
+  "notice_banner_reject_button_hide":false,
+  "preferences_center_close_button_hide":false,
+  "website_name":""
+  ,
+"language":"th"
+  });
+});
+</script> 
+  
+<meta name="format-detection" content="telephone=no">
+<style>
+  @media (max-width: 768px) {
+    main span.math.display {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      padding-block: 0.25rem;
+    }
+  }
+</style>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Applied Analytics Lab</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./articles.html"> 
+<span class="menu-text">Articles</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./tools.html" aria-current="page"> 
+<span class="menu-text">Tools</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About Me</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">เครื่องคำนวณการเงิน</h1></header>
+
+<header id="title-block-header">
+
+
+</header>
+
+
+<style>
+#aal{color:#173047;max-width:1000px;margin:auto;line-height:1.65}
+#aal *{box-sizing:border-box}
+#aal .tag{font:bold 12px system-ui;letter-spacing:2px;color:#08736e}
+#aal h1{font-size:clamp(1.85rem,5vw,2.6rem);margin:.4em 0 .65em;color:inherit}
+#aal nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.8rem}
+#aal nav a{padding:16px 10px;display:flex;align-items:center;flex-direction:column;gap:8px;border-radius:12px;border:1px solid #bcd5d3;color:#173047;text-decoration:none;font-weight:600;text-align:center}
+#aal nav a:hover{background:#ecf7f5}
+#aal nav a[aria-current]{background:#173047;color:white;border-color:#173047}
+#aal nav a[aria-current] svg{color:#8fe0d5}
+#aal svg{color:#07776f}
+#aal h2{border:0;padding:0;margin:0;font-size:1.45rem;color:inherit}
+#aal p{margin:.5rem 0 1rem}
+#aal .read{display:inline-block;color:#086b65;margin:1rem 0;text-underline-offset:4px}
+#aal label,#aal select,#aal input{min-width:0;max-width:100%}
+#aal button,#aal input,#aal select{min-height:44px}
+#aal output{font-variant-numeric:tabular-nums}
+#aal [hidden]{display:none!important}
+@media(max-width:720px){#aal nav{grid-template-columns:repeat(2,1fr);gap:7px}#aal nav a{font-size:16px;padding:12px 3px}#aal input,#aal select{font-size:16px!important}#aal .pair,#aal .grid4,#aal .inputs,#aal .fields{grid-template-columns:1fr!important}}
+</style>
+<div id="aal" lang="th"><div class="tag">TOOLS / FINANCE</div><h1>เครื่องคำนวณการเงิน</h1>
+<nav aria-label="เลือกเครื่องคำนวณ">
+<a href="#savings" aria-controls="calc-savings"><svg aria-hidden="true" width="25" height="25" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M6 14v-3m6 3V8m6 6V4"></path></svg>ออมรายเดือน</a>
+<a href="#future" aria-controls="calc-future"><svg aria-hidden="true" width="25" height="25" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l6-6 4 3 8-10m-7 0h7v7"></path></svg>เงินก้อน</a>
+<a href="#ear" aria-controls="calc-ear"><svg aria-hidden="true" width="25" height="25" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M9 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M19 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"></path></svg>เทียบดอกเบี้ย</a>
+<a href="#continuous" aria-controls="calc-continuous"><svg aria-hidden="true" width="25" height="25" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-.01 0M12 7v5l4 2"></path></svg>ทบต้นต่อเนื่อง</a>
+</nav>
+<div role="region" aria-label="ออมรายเดือน" id="calc-savings"><h2 class="anchored">วางแผนเงินออมรายเดือน</h2><p>ฝากเดือนละเท่าไรถึงจะถึงเป้า? ลองเปลี่ยนยอดฝากและเทียบการฝากต้นเดือนกับปลายเดือน</p>
+<div id="ann4" lang="th">
+<style>
+#ann4{background:#f0f7f6;color:#173047;border:1px solid #cbe1dd;border-radius:16px;padding:clamp(.9rem,3vw,1.5rem);margin:1rem 0}
+#ann4 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.85rem}
+#ann4 :is(input,select,button){font:inherit;border-radius:7px;padding:.45rem .6rem;border:1px solid #87a9aa}
+#ann4 :is(input,select){width:100%;display:block;box-sizing:border-box;background:white;color:#173047}
+#ann4 button{background:#173047;color:white;cursor:pointer;padding-inline:1rem}
+#ann4 output{display:block;margin:1rem 0;overflow-wrap:anywhere}
+#ann4 output div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2rem .6rem;padding:.45rem 0;border-bottom:1px solid #cbe1dd}
+#ann4 b{color:#04625e;font-variant-numeric:tabular-nums}
+#ann4 .total{font-size:1.13em;font-weight:600}
+</style>
+<div class="grid4">
+<label>เงินตั้งต้นวันนี้ (บาท)<input type="number" value="0" min="0" max="1000000000" step="any"></label>
+<label>เงินฝากต่อเดือน (บาท)<input type="number" value="5000" min="0" max="1000000000" step="any"></label>
+<label>Nominal Rate (% ต่อปี)<input type="number" value="3" min="0" max="30" step="any"></label>
+<label>จำนวนเดือน<input type="number" value="120" min="1" max="600" step="1"></label>
+<label>ฝากเมื่อไร<select><option value="0">ปลายเดือน</option><option value="1">ต้นเดือน</option></select></label>
+<label>ยอดเป้าหมาย (บาท)<input type="number" value="1000000" min="0" max="1000000000" step="any"></label>
+</div>
+<output aria-live="polite"></output>
+<button type="button">คืนค่าเริ่มต้น</button>
+<noscript>เปิด JavaScript เพื่อทดลองคำนวณ</noscript>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById("ann4");
+ const fields=[...root.querySelectorAll("input,select")];
+ const initial=fields.map(x=>x.value),out=root.querySelector("output");
+ const money=x=>x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" บาท";
+ function calculate(p,c,j,n,due,goal){
+   const i=j/1200, growth=Math.expm1(n*Math.log1p(i));
+   const a=(i===0?n:growth/i)*(1+due*i);
+   const base=p*(1+growth),total=base+c*a,paid=p+c*n;
+   const need=Math.max(0,(goal-base)/a);
+   return {total,paid,interest:Math.max(0,total-paid),need,delta:total-goal};
+ }
+ function update(){
+   if(fields.some(f=>f.value===""||!f.validity.valid)){
+     out.textContent="กรอกเงิน 0–1,000,000,000 บาท อัตรา 0–30% และระยะเวลาเป็นจำนวนเต็ม 1–600 เดือน";return;
+   }
+   const v=fields.map(f=>Number(f.value));
+   const {total,paid,interest,need,delta}=calculate(...v);
+   const row=(l,x,cls="")=>'<div class="'+cls+'"><span>'+l+'</span><b>'+x+'</b></div>';
+   const diff=Math.abs(delta)<.005?"ถึงเป้าหมายเมื่อปัดเป็นสตางค์":(delta>0?"เกินเป้าหมาย":"ขาดอีก");
+   out.innerHTML=row("เงินต้นรวมที่ฝาก",money(paid))+row("ดอกเบี้ยสะสม",money(interest))+
+    row("ยอดสิ้นเดือนที่ "+v[3],money(total),"total")+row(diff,money(Math.abs(delta)))+
+    row("ยอดฝากต่อเดือนที่ต้องใช้แทนยอดเดิม (ปัดขึ้นเต็มบาท)",Math.ceil(need).toLocaleString("en-US")+" บาท","total");
+ }
+ root.addEventListener("input",update);
+ root.querySelector("button").onclick=()=>{fields.forEach((f,i)=>f.value=initial[i]);update()};
+ update();
+})();
+</script>
+<a class="read" href="posts/multiple-cash-flows/">อ่านที่มาของสูตรและตัวอย่าง →</a></div>
+<div role="region" aria-label="เงินก้อน" id="calc-future"><h2 class="anchored">เงินก้อนนี้จะโตเป็นเท่าไร?</h2><p>คำนวณยอดเงินและดอกเบี้ยสะสมเมื่อทบต้นปีละครั้ง โดยไม่มีการฝากเพิ่มหรือถอนระหว่างทาง</p>
+<div id="tvm-demo" lang="th">
+<style>
+#tvm-demo{background:#f0f7f6;color:#123b42;padding:1.3rem;border-radius:16px;margin:1rem 0}
+#tvm-demo .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:1rem}
+#tvm-demo input,#tvm-demo button{font:inherit;padding:.5rem;border:1px solid #86aaa8;border-radius:7px}
+#tvm-demo input{display:block;box-sizing:border-box;width:100%;margin-top:.4rem;background:white;color:#163640}
+#tvm-demo output{display:block;margin:1rem 0;overflow-wrap:anywhere}
+#tvm-demo strong{display:block;font-size:1.5rem;color:#00665e}
+#tvm-demo button{background:#164b50;color:white;cursor:pointer}
+</style>
+<div class="fields">
+<label>เงินต้น (บาท)<input type="number" min="0" max="1000000000000" step="any" value="100000"></label>
+<label>ดอกเบี้ยต่อปี (%)<input type="number" min="0" max="100" step="any" value="5"></label>
+<label>จำนวนปีเต็ม<input type="number" min="0" max="100" step="1" value="10"></label>
+</div>
+<output aria-live="polite"></output>
+<button type="button">คืนค่าเริ่มต้น</button>
+<noscript>กรุณาเปิด JavaScript เพื่อใช้เครื่องคำนวณ</noscript>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('tvm-demo');
+const inputs=Array.from(root.querySelectorAll('input'));
+const out=root.querySelector('output');
+const fmt=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function update(){
+ if(inputs.some(el=>!el.value || !el.validity.valid)){
+ out.textContent='กรอกเงินต้น 0–1 ล้านล้านบาท ดอกเบี้ย 0–100% และจำนวนปีเต็ม 0–100 ปี';return;
+ }
+ const [p,r,n]=inputs.map(el=>el.valueAsNumber);
+ const fv=p*(1+r/100)**n;
+ out.innerHTML='ยอดเงินเมื่อครบ '+n+' ปี<strong>'+fmt.format(fv)+' บาท</strong>ดอกเบี้ยสะสม '+fmt.format(fv-p)+' บาท';
+}
+inputs.forEach(el=>el.addEventListener('input',update));
+root.querySelector('button').onclick=()=>{inputs.forEach(el=>el.value=el.defaultValue);update()};
+update();
+})();
+</script>
+<a class="read" href="posts/time-value-of-money/">อ่านที่มาของสูตรและตัวอย่าง →</a></div>
+<div role="region" aria-label="เทียบดอกเบี้ย" id="calc-ear"><h2 class="anchored">เปรียบเทียบดอกเบี้ย 2 บัญชี</h2><p>เปรียบเทียบยอดเงินเมื่อครบปีและอัตราผลตอบแทนต่อปี (EAR) เมื่อแต่ละบัญชีทบต้นต่างกัน</p>
+<div id="ear-lab" lang="th">
+<style>
+#ear-lab{background:#f1f8f7;color:#173047;border:1px solid #cce1de;border-radius:16px;padding:clamp(1rem,3vw,1.5rem)}
+#ear-lab .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:1rem;margin:1rem 0}
+#ear-lab fieldset{min-width:0;padding:1rem;background:white;border:1px solid #d3e3e1;border-radius:12px}
+#ear-lab legend{float:none;width:auto;font-size:1.05rem;font-weight:600;padding:0 .35rem}
+#ear-lab label{display:block;margin-bottom:.6rem}
+#ear-lab :is(input,select,button){font:inherit;padding:.42rem .65rem;border:1px solid #87a9aa;border-radius:7px;box-sizing:border-box}
+#ear-lab :is(input,select){display:block;width:100%;background:white;color:#173047}
+#ear-lab button{background:#173047;color:white;cursor:pointer;margin-top:.7rem}
+#ear-lab output{display:block;overflow-wrap:anywhere;color:#08665f;font-weight:600}
+</style>
+<label>เงินต้นต่อบัญชี (บาท)<input type="number" value="100000" min="0" max="1000000000000" step="any"></label>
+<div class="pair">
+<fieldset><legend>บัญชี B</legend>
+<label>Nominal Rate (% ต่อปี)<input type="number" min="0" max="100" step="any" value="5"></label>
+<label>ทบต้น<select><option value="1">ทุกปี</option><option value="2">ทุกครึ่งปี</option><option value="4">ทุกไตรมาส</option><option value="12" selected="">ทุกเดือน</option><option value="365">ทุกวัน</option></select></label>
+<output></output></fieldset>
+<fieldset><legend>บัญชี C</legend>
+<label>Nominal Rate (% ต่อปี)<input type="number" min="0" max="100" step="any" value="5.10"></label>
+<label>ทบต้น<select><option value="1">ทุกปี</option><option value="2">ทุกครึ่งปี</option><option value="4">ทุกไตรมาส</option><option value="12">ทุกเดือน</option><option value="365">ทุกวัน</option></select></label>
+<output></output></fieldset>
+</div>
+<output aria-live="polite"></output>
+<button type="button">คืนค่าเริ่มต้น</button>
+<noscript>เปิด JavaScript เพื่อทดลองคำนวณ</noscript>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById("ear-lab");
+ const fields=[...root.querySelectorAll("input,select")];
+ const initial=fields.map(x=>x.value);
+ const [b,c,result]=root.querySelectorAll("output");
+ const money=new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+ function update(){
+   if(fields.some(x=>x.value===""||!x.validity.valid)){
+     b.textContent=c.textContent="";
+     result.textContent="กรอกเงินต้น 0–1 ล้านล้านบาท และอัตราต่อปี 0–100%";return;
+   }
+   const [p,j,m,k,n]=fields.map(x=>Number(x.value));
+   function calc(rate,freq,out){
+     const ear=Math.expm1(freq*Math.log1p(rate/100/freq));
+     const cents=Math.round(p*(1+ear)*100);
+     out.innerHTML="EAR "+(100*ear).toFixed(5)+"%<br>ยอดปลายปี "+money.format(cents/100)+" บาท";
+     return cents;
+   }
+   const diff=calc(j,m,b)-calc(k,n,c);
+   result.textContent=diff===0?"ยอดปลายปีเท่ากันเมื่อปัดเป็นสตางค์":
+     "บัญชี "+(diff>0?"B":"C")+" มียอดปลายปีมากกว่า "+money.format(Math.abs(diff)/100)+" บาท";
+ }
+ root.addEventListener("input",update);
+ root.querySelector("button").onclick=()=>{fields.forEach((x,i)=>x.value=initial[i]);update()};
+ update();
+})();
+</script>
+<a class="read" href="posts/effective-interest-rate/">อ่านที่มาของสูตรและตัวอย่าง →</a></div>
+<div role="region" aria-label="ทบต้นต่อเนื่อง" id="calc-continuous"><h2 class="anchored">ทบต้นถี่ขึ้น ได้เพิ่มเท่าไร?</h2><p>เทียบยอดเงินในหนึ่งปีระหว่างการทบต้นตามรอบที่เลือกกับการทบต้นแบบต่อเนื่อง</p>
+<div id="cc-lab" lang="th">
+<style>
+#cc-lab{background:#f1f8f7;color:#173047;border:1px solid #cce1de;border-radius:16px;padding:clamp(1rem,3vw,1.5rem)}
+#cc-lab .inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:.85rem}
+#cc-lab :is(input,select,button){font:inherit;border-radius:7px;padding:.45rem;border:1px solid #87a9aa}
+#cc-lab :is(input,select){width:100%;display:block;box-sizing:border-box;background:white;color:#173047}
+#cc-lab output{display:block;margin:1rem 0;overflow-wrap:anywhere}
+#cc-lab output div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .8rem;padding:.45rem 0;border-bottom:1px solid #cce1de;font-variant-numeric:tabular-nums}
+#cc-lab output b{color:#07645f}
+#cc-lab button{background:#173047;color:white;cursor:pointer;padding-inline:1rem}
+</style>
+<div class="inputs">
+<label>เงินต้น (บาท)<input type="number" value="100000" min="0" max="1000000000" step="any"></label>
+<label>อัตราต่อปี (%)<input type="number" value="5" min="0" max="100" step="any"></label>
+<label>ทบต้น<select><option value="1">ทุกปี</option><option value="2">ทุกครึ่งปี</option><option value="4">ทุกไตรมาส</option><option value="12">ทุกเดือน</option><option value="365" selected="">ทุกวัน</option><option value="8760">ทุกชั่วโมง</option><option value="525600">ทุกนาที</option><option value="31536000">ทุกวินาที</option></select></label>
+</div>
+<output aria-live="polite"></output>
+<button type="button">คืนค่าเริ่มต้น</button>
+<noscript>เปิด JavaScript เพื่อทดลองคำนวณ</noscript>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById("cc-lab");
+ const fields=[...root.querySelectorAll("input,select")];
+ const init=fields.map(x=>x.value), out=root.querySelector("output");
+ const fmt=(v,d)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+ function update(){
+  if(fields.some(x=>x.value===""||!x.validity.valid)){
+   out.textContent="กรอกเงินต้นตั้งแต่ 0 ถึง 1,000,000,000 บาท และอัตรา 0 ถึง 100%";return;
+  }
+  const [p,j,m]=fields.map(x=>Number(x.value));
+  const r=j/100, k=m*Math.log1p(r/m), fv=p*Math.exp(k), limit=p*Math.exp(r);
+  const gap=fv*Math.expm1(Math.max(0,r-k));
+  const row=(label,value)=>"<div><span>"+label+"</span><b>"+value+"</b></div>";
+  out.innerHTML=row("ยอดครบปีตามงวดที่เลือก",fmt(fv,6)+" บาท")+
+   row("ยอดครบปีแบบต่อเนื่อง",fmt(limit,6)+" บาท")+
+   row("EAR แบบต่อเนื่อง",fmt(100*Math.expm1(r),6)+"%")+
+   row("ส่วนต่างจากการทบต้นแบบต่อเนื่อง",gap>0&&gap<1e-8?"น้อยกว่า 0.000001 สตางค์":fmt(100*gap,6)+" สตางค์");
+ }
+ root.addEventListener("input",update);
+ root.querySelector("button").onclick=()=>{fields.forEach((x,i)=>x.value=init[i]);update()};
+ update();
+})();
+</script>
+<a class="read" href="posts/continuous-compounding/">อ่านที่มาของสูตรและตัวอย่าง →</a></div>
+</div>
+<script>
+(()=>{
+ const links=[...document.querySelectorAll('#aal nav a')];
+ function select(){
+ const active=links.find(a=>a.hash===location.hash)||links[0];
+ links.forEach(a=>{
+ document.getElementById(a.getAttribute('aria-controls')).hidden=a!==active;
+ if(a===active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+ });
+ }
+ window.addEventListener('hashchange',select);select();
+})();
+</script>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mstanawut06\.github\.io\/applied-analytics-lab\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Applied Analytics Lab · Personal knowledge project</p>
+<div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
