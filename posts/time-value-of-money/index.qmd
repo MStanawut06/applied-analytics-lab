@@ -44,13 +44,12 @@ format:
         #title-block-header .quarto-title-meta .date {
           font-size: .82rem;
           color: #536477;
-          margin-bottom: 0;
+                    margin-bottom: 0;
         }
         </style>
-    code-fold: true
-    code-summary: "ดูวิธีคำนวณด้วย R"
-    code-copy: true
 engine: knitr
+execute:
+  echo: false
 ---
 
 ถ้าผมให้คุณเลือกระหว่างรับเงิน 100,000 บาทวันนี้ กับรออีกหนึ่งปีแล้วค่อยรับเงิน 100,000 บาท คุณจะเลือกแบบไหนครับ?
