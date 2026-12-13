@@ -1,7 +1,15 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - googlead414be1f47a14b9.html
+
 website:
+  site-url: "https://mstanawut06.github.io/applied-analytics-lab/"
+  google-analytics: "G-K3B0JMLGBD"
+  cookie-consent:
+    type: express
+    style: headline
   title: "Applied Analytics Lab"
   search: true
   navbar:
