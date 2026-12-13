@@ -1,0 +1,13 @@
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+.env
+.quarto/
+_site/
+_site.zip
+*_cache/
+rsconnect/
+Thumbs.db
+.DS_Store

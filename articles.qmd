@@ -1,0 +1,17 @@
+---
+title: "บทความทั้งหมด"
+listing:
+  id: archive
+  contents: "posts/*/index.qmd"
+  sort: "date desc"
+  type: default
+  fields: [image, title, description, categories, date]
+  image-align: right
+  categories: true
+  filter-ui: true
+  sort-ui: [date, title]
+  page-size: 9
+---
+
+::: {#archive}
+:::

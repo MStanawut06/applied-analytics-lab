@@ -1,0 +1,21 @@
+project:
+  type: website
+  output-dir: _site
+website:
+  title: "Applied Analytics Lab"
+  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: articles.qmd
+        text: Articles
+      - href: about.qmd
+        text: About Me
+  page-footer: "Applied Analytics Lab · Personal knowledge project"
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: false
+    lang: th
