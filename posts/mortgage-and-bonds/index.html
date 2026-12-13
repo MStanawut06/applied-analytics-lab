@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Tanawut Satniyom">
+<meta name="description" content="กู้บ้าน 3 ล้านบาท ผ่อนมา 15 ปี จ่ายไปเกือบ 2.9 ล้านบาท แต่ยังติดหนี้อีก 2 ล้าน ตัวเลขนี้มาจากไหน? ถ้าเพิ่งเริ่มโปะเดือนละ 2,000 บาทตอนนี้ จะช่วยลดดอกเบี้ยได้อีกเท่าไร?">
+
+<title>ผ่อนบ้านไปครึ่งทาง ทำไมยังเหลือหนี้เกินครึ่ง? – Applied Analytics Lab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/cookie-consent/cookie-consent.js"></script>
+<link href="../../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-K3B0JMLGBD"></script>
+
+<script type="text/plain" cookie-consent="tracking">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-K3B0JMLGBD', { 'anonymize_ip': true});
+</script>
+
+<script type="text/javascript" charset="UTF-8">
+document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({
+  "notice_banner_type":"headline",
+  "consent_type":"express",
+  "palette":"light",
+  "language":"en",
+  "page_load_consent_levels":["strictly-necessary"],
+  "notice_banner_reject_button_hide":false,
+  "preferences_center_close_button_hide":false,
+  "website_name":""
+  ,
+"language":"th"
+  });
+});
+</script> 
+  
+<style>
+#title-block-header {
+  display: flex;
+  flex-direction: column;
+}
+#title-block-header > .description {
+  order: 5;
+  margin-top: 1rem;
+}
+#title-block-header .quarto-title-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  width: 100%;
+  margin-top: .75rem;
+}
+#title-block-header .quarto-title-meta > div:has(.date) {
+  margin-left: auto;
+  text-align: right;
+}
+#title-block-header .quarto-title-meta > div:has(.date) .quarto-title-meta-heading {
+  font-size: .68rem;
+}
+#title-block-header .quarto-title-meta .date {
+  font-size: .82rem;
+  color: #536477;
+  margin-bottom: 0;
+}
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Applied Analytics Lab</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../articles.html"> 
+<span class="menu-text">Articles</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../tools.html"> 
+<span class="menu-text">Tools</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About Me</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">สารบัญ</h2>
+   
+  <ul>
+  <li><a href="#คางวด-16105-บาทมาจากไหน" id="toc-คางวด-16105-บาทมาจากไหน" class="nav-link active" data-scroll-target="#คางวด-16105-บาทมาจากไหน"><span class="header-section-number">1</span> ค่างวด 16,105 บาทมาจากไหน?</a></li>
+  <li><a href="#ทำไมเดอนแรกตดเงนตนแค-3604.65-บาท" id="toc-ทำไมเดอนแรกตดเงนตนแค-3604.65-บาท" class="nav-link" data-scroll-target="#ทำไมเดอนแรกตดเงนตนแค-3604.65-บาท"><span class="header-section-number">2</span> ทำไมเดือนแรกตัดเงินต้นแค่ 3,604.65 บาท?</a>
+  <ul class="collapse">
+  <li><a href="#ลองสรางตารางผอนชำระกนครบ" id="toc-ลองสรางตารางผอนชำระกนครบ" class="nav-link" data-scroll-target="#ลองสรางตารางผอนชำระกนครบ"><span class="header-section-number">2.1</span> ลองสร้างตารางผ่อนชำระกันครับ</a></li>
+  </ul></li>
+  <li><a href="#หายอดหนจากงวดทยงไมไดจาย" id="toc-หายอดหนจากงวดทยงไมไดจาย" class="nav-link" data-scroll-target="#หายอดหนจากงวดทยงไมไดจาย"><span class="header-section-number">3</span> หายอดหนี้จากงวดที่ยังไม่ได้จ่าย</a></li>
+  <li><a href="#ถาลดเวลาผอนจาก-30-ปเหลอ-20-ปละ" id="toc-ถาลดเวลาผอนจาก-30-ปเหลอ-20-ปละ" class="nav-link" data-scroll-target="#ถาลดเวลาผอนจาก-30-ปเหลอ-20-ปละ"><span class="header-section-number">4</span> ถ้าลดเวลาผ่อนจาก 30 ปีเหลือ 20 ปีล่ะ?</a></li>
+  <li><a href="#extra" id="toc-extra" class="nav-link" data-scroll-target="#extra"><span class="header-section-number">5</span> ถ้าผ่อนมาแล้ว 15 ปี เพิ่งเริ่มโปะตอนนี้ยังช่วยได้แค่ไหน?</a>
+  <ul class="collapse">
+  <li><a href="#ทำไมงวดสดทายจายแค-1719.83-บาท" id="toc-ทำไมงวดสดทายจายแค-1719.83-บาท" class="nav-link" data-scroll-target="#ทำไมงวดสดทายจายแค-1719.83-บาท"><span class="header-section-number">5.1</span> ทำไมงวดสุดท้ายจ่ายแค่ 1,719.83 บาท?</a></li>
+  <li><a href="#ถายอนกลบไปเรมโปะตงแตงวดแรก" id="toc-ถายอนกลบไปเรมโปะตงแตงวดแรก" class="nav-link" data-scroll-target="#ถายอนกลบไปเรมโปะตงแตงวดแรก"><span class="header-section-number">5.2</span> ถ้าย้อนกลับไปเริ่มโปะตั้งแต่งวดแรก</a></li>
+  </ul></li>
+  <li><a href="#home-loan" id="toc-home-loan" class="nav-link" data-scroll-target="#home-loan"><span class="header-section-number">6</span> ลองเทียบแผนผ่อนบ้านของคุณ</a>
+  <ul class="collapse">
+  <li><a href="#อานเพมเตม" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#อานเพมเตม"><span class="header-section-number">6.1</span> อ่านเพิ่มเติม</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">ผ่อนบ้านไปครึ่งทาง ทำไมยังเหลือหนี้เกินครึ่ง?</h1>
+<p class="subtitle lead">โปะบ้านเดือนละ 2,000 บาท จะหมดหนี้เร็วขึ้นกี่ปี?</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Finance</div>
+    <div class="quarto-category">Financial Mathematics</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    กู้บ้าน 3 ล้านบาท ผ่อนมา 15 ปี จ่ายไปเกือบ 2.9 ล้านบาท แต่ยังติดหนี้อีก 2 ล้าน ตัวเลขนี้มาจากไหน? ถ้าเพิ่งเริ่มโปะเดือนละ 2,000 บาทตอนนี้ จะช่วยลดดอกเบี้ยได้อีกเท่าไร?
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Tanawut Satniyom </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">13 ธันวาคม 2569</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>ลองนึกภาพว่าวันนี้คุณเพิ่งผ่อนบ้านงวดที่ 180 จากทั้งหมด 360 งวด พอดีเป๊ะครึ่งทางครับ</p>
+<p>ตอนกู้ คุณยืมเงินมา 3 ล้านบาท จ่ายเดือนละประมาณ 16,105 บาทมาตลอด 15 ปี รวมแล้วจ่ายไปเกือบ 2.9 ล้านบาท ถ้าตอนนี้อยากขายบ้านแล้วเอาเงินไปปิดหนี้ คุณคิดว่าต้องกันเงินไว้สักเท่าไรครับ?</p>
+<p>ผมให้ลองเดาก่อน ระหว่าง 1 ล้าน 1 ล้านครึ่ง กับ 2 ล้านบาท</p>
+<p>ถ้าดอกเบี้ยคงที่ 5% ต่อปี คิดเป็นรายเดือนตามตัวอย่างที่เราจะใช้กันวันนี้ หลังจ่ายงวดที่ 180 เสร็จ <strong>เงินต้นคงเหลือ 2,036,517.26 บาท</strong> ครับ</p>
+<p>คำถามที่ผมสนใจมีอยู่สองข้อ เงินเกือบ 2.9 ล้านบาทที่จ่ายไปแบ่งเป็นเงินต้นกับดอกเบี้ยเท่าไร แล้วถ้าไม่มีใบแจ้งยอดย้อนหลังเลยสักใบ เราหายอดหนี้ก้อนนี้จากค่างวดที่ <em>ยังไม่ได้จ่าย</em> ได้ไหม?</p>
+<p>แล้วถ้าเดือนหน้าเราเริ่มจ่ายเกินค่างวดอีกเดือนละ 2,000 บาท เราจะได้เป็นเจ้าของบ้านแบบปลอดหนี้เร็วขึ้นกี่ปีครับ?</p>
+<p><a href="#extra">ข้ามไปดูวิธีโปะบ้าน</a> · <a href="#home-loan">ลองคำนวณด้วยตัวเอง</a></p>
+<section id="คางวด-16105-บาทมาจากไหน" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="คางวด-16105-บาทมาจากไหน"><span class="header-section-number">1</span> ค่างวด 16,105 บาทมาจากไหน?</h2>
+<p>สมมติว่าธนาคารโอนเงินให้เราวันนี้ 3,000,000 บาท เราจ่ายงวดแรกในอีกหนึ่งเดือน จากนั้นจ่ายเท่ากันทุกเดือนจนครบ 30 ปี ไม่มีเงินก้อนพิเศษตอนจบ</p>
+<p>ในบทนี้ผมให้หนึ่งเดือนยาวเท่ากันทุกงวด ใช้อัตราดอกเบี้ยที่ประกาศต่อปี (Nominal Rate) 5% หาร 12 จึงได้อัตราต่องวด <span class="math inline">\(i=0.05/12\)</span> หรือประมาณ 0.4167% และมีทั้งหมด <span class="math inline">\(n=30\times12=360\)</span> งวด</p>
+<p>ทีนี้ลองนั่งฝั่งธนาคารดูบ้างครับ ถ้าธนาคารจะได้รับเงินเดือนละ <span class="math inline">\(A\)</span> บาทนาน 360 เดือน เงินทั้งหมดนี้คิดกลับมาเป็นมูลค่าวันนี้ได้เท่าไร?</p>
+<p>นี่คือโจทย์เงินงวดปลายงวด (Ordinary Annuity) ที่เราเพิ่งทำกันไป ให้ <span class="math inline">\(P\)</span> เป็นยอดเงินกู้วันนี้ เราเขียนได้ว่า</p>
+<p><span class="math display">\[
+P=A\frac{1-(1+i)^{-n}}{i}
+\]</span></p>
+<p>คราวที่แล้วเรารู้ว่าอยากให้ทุนปีละเท่าไร แล้วหาว่าต้องเตรียมเงินวันนี้กี่บาท คราวนี้เรารู้ยอดเงินวันนี้แล้ว จึงย้ายข้างเพื่อหาค่างวดแทน</p>
+<p><span class="math display">\[
+A=\frac{Pi}{1-(1+i)^{-n}}
+\]</span></p>
+<p>แทนตัวเลขลงไป จะได้ค่างวด <strong>16,104.65 บาท</strong> ถ้าผ่อนจนครบ 360 งวด เราจ่ายรวม 5,797,673.53 บาท หักเงินต้นที่ยืมมา 3 ล้านบาทออก เหลือดอกเบี้ยรวม <strong>2,797,673.53 บาท</strong></p>
+<p><em>ผมใช้ตัวเลขเต็มตลอดการคำนวณแล้วค่อยปัดเป็นสองตำแหน่งตอนแสดงผล ถ้าเอาค่างวดที่เห็นไปคูณ 360 ตรง ๆ ยอดจะต่างกัน 47 สตางค์ครับ</em></p>
+</section>
+<section id="ทำไมเดอนแรกตดเงนตนแค-3604.65-บาท" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="ทำไมเดอนแรกตดเงนตนแค-3604.65-บาท"><span class="header-section-number">2</span> ทำไมเดือนแรกตัดเงินต้นแค่ 3,604.65 บาท?</h2>
+<p>ตอนต้นเดือนแรก เรายังใช้เงินของธนาคารอยู่เต็ม 3 ล้านบาท ดอกเบี้ยเดือนนั้นจึงเท่ากับ</p>
+<p><span class="math display">\[
+3{,}000{,}000\times\frac{0.05}{12}=12{,}500
+\]</span></p>
+<p>พอจ่ายไป 16,104.65 บาท ส่วนที่เหลือให้ตัดเงินต้นจึงมีเพียง 3,604.65 บาท ยอดหนี้ลดลงมาอยู่ที่ 2,996,395.35 บาท</p>
+<p>เดือนที่สองเราใช้เงินธนาคารน้อยลงแล้ว ดอกเบี้ยจึงลดเหลือ 12,484.98 บาท ค่างวดเท่าเดิม เงินที่ตัดต้นเลยเพิ่มขึ้นเป็น 3,619.67 บาท</p>
+<p>ส่วนต่าง <strong>15.02 บาท</strong> นี่แหละครับที่ผมอยากให้ลองคำนวณดูอีกทาง</p>
+<p><span class="math display">\[
+3{,}604.65\times\frac{0.05}{12}\approx15.02
+\]</span></p>
+<p>เงินต้นที่เราคืนไปเดือนแรกช่วยลดดอกเบี้ยในเดือนถัดมาได้ 15.02 บาทพอดี พอจ่ายเท่าเดิม เงิน 15.02 บาทนี้ก็ไปช่วยตัดต้นต่ออีกทอดหนึ่ง</p>
+<section id="ลองสรางตารางผอนชำระกนครบ" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="ลองสรางตารางผอนชำระกนครบ"><span class="header-section-number">2.1</span> ลองสร้างตารางผ่อนชำระกันครับ</h3>
+<p>ให้ <span class="math inline">\(B_t\)</span> เป็นยอดหนี้หลังจ่ายงวดที่ <span class="math inline">\(t\)</span> และเริ่มต้นด้วย <span class="math inline">\(B_0=P\)</span> ในแต่ละเดือนเราทำซ้ำแค่สามบรรทัด</p>
+<ol type="1">
+<li>ดอกเบี้ยงวดนี้ <span class="math inline">\(I_t=B_{t-1}i\)</span></li>
+<li>เงินที่ตัดต้น <span class="math inline">\(D_t=A-I_t\)</span></li>
+<li>หนี้หลังจ่าย <span class="math inline">\(B_t=B_{t-1}-D_t\)</span></li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">งวด</th>
+<th style="text-align: right;">ดอกเบี้ย</th>
+<th style="text-align: right;">ตัดต้น</th>
+<th style="text-align: right;">หนี้หลังจ่าย</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">12,500.00</td>
+<td style="text-align: right;">3,604.65</td>
+<td style="text-align: right;">2,996,395.35</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12,484.98</td>
+<td style="text-align: right;">3,619.67</td>
+<td style="text-align: right;">2,992,775.68</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12,469.90</td>
+<td style="text-align: right;">3,634.75</td>
+<td style="text-align: right;">2,989,140.93</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">8,517.10</td>
+<td style="text-align: right;">7,587.55</td>
+<td style="text-align: right;">2,036,517.26</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">359</td>
+<td style="text-align: right;">133.37</td>
+<td style="text-align: right;">15,971.28</td>
+<td style="text-align: right;">16,037.82</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">360</td>
+<td style="text-align: right;">66.82</td>
+<td style="text-align: right;">16,037.82</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+</tbody>
+</table>
+<p><em>หน่วยเป็นบาท เลือกมาเฉพาะบางงวด ตารางครบทุกงวดดูได้ในเครื่องคำนวณด้านล่าง</em></p>
+<p>สังเกตงวดที่ 180 ดูครับ แม้จะผ่อนมาครึ่งทางแล้ว ดอกเบี้ยของงวดนั้นยังมากกว่าเงินที่ตัดต้นอยู่เลย ลองบวกยอด 180 งวดแรกกันดู</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">เงินที่จ่ายไปใน 15 ปีแรก</th>
+<th style="text-align: right;">บาท</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">จ่ายรวม</td>
+<td style="text-align: right;">2,898,836.76</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ตัดเงินต้นไปแล้ว</td>
+<td style="text-align: right;">963,482.74</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ดอกเบี้ยสะสม</td>
+<td style="text-align: right;">1,935,354.02</td>
+</tr>
+</tbody>
+</table>
+<p>เงินต้นลดลงไปประมาณ 32.12% ของยอดกู้เดิม อีก 15 ปีที่เหลือเรายังจ่ายเท่าเดิมทุกเดือน แต่คราวนี้ยอดที่จ่ายเท่ากันจะตัดต้นได้อีกกว่า 2 ล้านบาท</p>
+</section>
+</section>
+<section id="หายอดหนจากงวดทยงไมไดจาย" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="หายอดหนจากงวดทยงไมไดจาย"><span class="header-section-number">3</span> หายอดหนี้จากงวดที่ยังไม่ได้จ่าย</h2>
+<p>ถ้าผมทำตาราง 180 งวดแรกหาย เหลือข้อมูลแค่ค่างวด อัตราดอกเบี้ย และจำนวนเดือนที่ยังต้องผ่อน ผมจะเช็กยอดหนี้ได้อย่างไร?</p>
+<p>ลองถอยจากงวดสุดท้ายมาหนึ่งเดือนครับ หลังจ่ายงวดที่ 359 เราเหลืออีกงวดเดียว เงินที่ต้องจ่ายเดือนหน้าคือ 16,104.65 บาท คิดกลับมาหนึ่งเดือนจะได้</p>
+<p><span class="math display">\[
+\frac{16{,}104.65}{1+0.05/12}\approx16{,}037.82
+\]</span></p>
+<p>ตรงกับยอดคงเหลือในตารางเลยครับ ถ้าเหลือ 180 งวด เราก็คิดลดทั้ง 180 ก้อนกลับมาที่วันที่เพิ่งจ่ายงวดที่ 180 เสร็จ หรือใช้สูตรเงินงวดเดิมได้เลย</p>
+<p><span class="math display">\[
+B_t=A\frac{1-(1+i)^{-(n-t)}}{i}
+\]</span></p>
+<p>ใช้ค่างวดเต็มก่อนปัดเศษ จะได้ <span class="math inline">\(B_{180}=2{,}036{,}517.26\)</span> บาทเท่ากันทั้งสองวิธี</p>
+<p>จุดที่สำคัญคือเราใช้อัตราตามสัญญาเงินกู้เพื่อหายอดเงินต้นคงเหลือ หากวันนี้ธนาคารเสนออัตราใหม่ให้ลูกค้ารายอื่น เราเอาอัตราใหม่นั้นมาแทนแล้วคาดว่าจะได้ยอดหนี้ตามสัญญาเดิมไม่ได้ครับ</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>ถ้าเอาไปเทียบกับใบแจ้งยอดจริง
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ตัวอย่างนี้คิดทันทีหลังชำระค่างวด และสมมติว่าอัตราคงที่ตลอดสัญญา หากสัญญาของคุณคิดดอกเบี้ยตามจำนวนวันจริง มีช่วงดอกเบี้ยส่งเสริมการขาย หรือปรับอัตราระหว่างทาง ให้ใช้เงื่อนไขในสัญญา ส่วนยอดปิดบัญชีระหว่างงวดอาจรวมดอกเบี้ยที่เกิดขึ้นหลังวันชำระล่าสุดและค่าใช้จ่ายอื่นด้วยครับ</p>
+</div>
+</div>
+</section>
+<section id="ถาลดเวลาผอนจาก-30-ปเหลอ-20-ปละ" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="ถาลดเวลาผอนจาก-30-ปเหลอ-20-ปละ"><span class="header-section-number">4</span> ถ้าลดเวลาผ่อนจาก 30 ปีเหลือ 20 ปีล่ะ?</h2>
+<p>ลองเปลี่ยนจาก 30 ปีเป็น 20 ปี โดยคงยอดกู้กับอัตราดอกเบี้ยไว้เท่าเดิม ค่างวดเพิ่มขึ้นเดือนละประมาณ <strong>3,694 บาท</strong> แต่ยอดดอกเบี้ยรวมตลอดสัญญาลดลงประมาณ <strong>1.046 ล้านบาท</strong> ลองเทียบงวดแรกของทั้งสองกรณีครับ ดอกเบี้ยยังเป็น 12,500 บาทเท่ากัน แล้วเงินที่จ่ายเพิ่มไปอยู่ตรงไหน?</p>
+<p>ถ้าสะดวกใช้ Excel ลองพิมพ์ <code>=-PMT(5%/12,360,3000000)</code> เพื่อหาค่างวด แล้วใช้ <code>=PV(5%/12,180,PMT(5%/12,360,3000000))</code> เพื่อหายอดหนี้หลังผ่อน 15 ปี ในสูตรหลังผมปล่อยให้ PMT เป็นลบ เพราะเป็นเงินที่เราต้องจ่ายออกทุกเดือน</p>
+</section>
+<section id="extra" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="extra"><span class="header-section-number">5</span> ถ้าผ่อนมาแล้ว 15 ปี เพิ่งเริ่มโปะตอนนี้ยังช่วยได้แค่ไหน?</h2>
+<p>กลับมาที่บ้านหลังเดิมครับ หลังจ่ายงวดที่ 180 เรายังเป็นหนี้อยู่ 2,036,517.26 บาท สมมติว่าเดือนหน้าเรามีเงินเหลือเพิ่มเดือนละ 2,000 บาท จากที่เคยผ่อนเดือนละ 16,104.65 บาท เราเลยตั้งใจจะจ่าย <strong>18,104.65 บาททุกเดือน</strong> จนหมดหนี้</p>
+<p>ลองเดาดูครับ จากเดิมที่ต้องผ่อนอีก 15 ปี คราวนี้เราจะเหลืออีกสักกี่ปี?</p>
+<p>ผมสมมติว่าเราจ่ายเงินเพิ่มตรงวันครบกำหนด ธนาคารนำเงินส่วนเกินไปตัดเงินต้นทันที ค่างวดปกติยังเท่าเดิม และไม่มีค่าใช้จ่ายในการโปะ</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">งวดที่ 181 (บาท)</th>
+<th style="text-align: right;">ผ่อนตามเดิม</th>
+<th style="text-align: right;">โปะเพิ่ม</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">เงินที่จ่าย</td>
+<td style="text-align: right;">16,104.65</td>
+<td style="text-align: right;">18,104.65</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ดอกเบี้ย</td>
+<td style="text-align: right;">8,485.49</td>
+<td style="text-align: right;">8,485.49</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ตัดเงินต้น</td>
+<td style="text-align: right;">7,619.16</td>
+<td style="text-align: right;">9,619.16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">หนี้หลังจ่าย</td>
+<td style="text-align: right;">2,028,898.10</td>
+<td style="text-align: right;">2,026,898.10</td>
+</tr>
+</tbody>
+</table>
+<p>ทำไมจ่ายเพิ่มแล้วดอกเบี้ยยังเท่ากัน? เพราะตลอดเดือนที่ผ่านมาเราค้างเงินต้นเท่ากันทั้งสองกรณีครับ ความต่างเพิ่งเกิดขึ้นวันที่จ่ายค่างวด เงิน 2,000 บาทที่โปะเข้าไปจึงเริ่มช่วยลดดอกเบี้ยในงวดที่ 182</p>
+<p><span class="math display">\[
+2{,}000\times\frac{0.05}{12}\approx8.33
+\]</span></p>
+<p>ดูเหมือนน้อยนะครับ แต่พอถึงงวดที่ 182 เราจ่ายเพิ่มอีก 2,000 บาท แล้วดอกเบี้ยยังลดลงอีก 8.33 บาทเมื่อเทียบกับแผนเดิม งวดนั้นเราจึงตัดเงินต้นได้มากกว่าเดิม <strong>2,008.33 บาท</strong> พอรวมกับงวดแรกที่โปะ ยอดหนี้สองแผนก็ห่างกัน 4,008.33 บาทแล้ว</p>
+<p>ถ้าทำแบบนี้ไปเรื่อย ๆ เราจะปิดหนี้ในงวดที่ <strong>333</strong> จากเดิมที่ต้องจ่ายถึงงวดที่ 360 นับจากวันนี้จึงเหลืออีก <strong>12 ปี 9 เดือน</strong> ประหยัดดอกเบี้ยในช่วงที่เหลือได้ <strong>145,210.34 บาท</strong></p>
+<section id="ทำไมงวดสดทายจายแค-1719.83-บาท" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="ทำไมงวดสดทายจายแค-1719.83-บาท"><span class="header-section-number">5.1</span> ทำไมงวดสุดท้ายจ่ายแค่ 1,719.83 บาท?</h3>
+<p>พอถึงงวดที่ 333 เงินต้นที่เหลือรวมดอกเบี้ยเดือนสุดท้ายมีเพียง 1,719.83 บาท เราจึงจ่ายเท่านี้ก็ปิดหนี้ได้ ถ้าเอา 18,104.65 บาทไปคูณจำนวนงวดที่เหลือตรง ๆ จะประเมินยอดจ่ายสูงเกินไปครับ</p>
+<p>ถ้าทำตารางใน Excel ให้ B2 เป็นเงินต้นต้นงวด C2 เป็นดอกเบี้ยงวดนี้ D2 เป็นค่างวดปกติ และ E2 เป็นเงินที่ตั้งใจโปะ สูตรหายอดจ่ายจริงคือ</p>
+<p><code>=MIN(D2+E2,B2+C2)</code></p>
+<p>ในงวดที่ยังไม่เริ่มโปะ ให้ใส่เงินโปะเป็นศูนย์ จากนั้นใช้วิธีหักดอกเบี้ยและตัดต้นเหมือนตารางเดิมได้เลย</p>
+</section>
+<section id="ถายอนกลบไปเรมโปะตงแตงวดแรก" class="level3" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="ถายอนกลบไปเรมโปะตงแตงวดแรก"><span class="header-section-number">5.2</span> ถ้าย้อนกลับไปเริ่มโปะตั้งแต่งวดแรก</h3>
+<p>ลองเทียบโดยใช้เงินเพิ่มเดือนละ 2,000 บาทเท่ากัน เปลี่ยนแค่เดือนที่เราพร้อมเริ่มจ่ายเพิ่ม</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">เริ่มโปะ</th>
+<th style="text-align: left;">ปิดหนี้เร็วขึ้น</th>
+<th style="text-align: right;">ประหยัดดอกเบี้ย (บาท)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">งวดแรก</td>
+<td style="text-align: left;">6 ปี 5 เดือน</td>
+<td style="text-align: right;">692,103.69</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">หลังผ่อน 5 ปี</td>
+<td style="text-align: left;">4 ปี 10 เดือน</td>
+<td style="text-align: right;">454,763.36</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">หลังผ่อน 10 ปี</td>
+<td style="text-align: left;">3 ปี 5 เดือน</td>
+<td style="text-align: right;">274,460.33</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">หลังผ่อน 15 ปี</td>
+<td style="text-align: left;">2 ปี 3 เดือน</td>
+<td style="text-align: right;">145,210.34</td>
+</tr>
+</tbody>
+</table>
+<p>อ่านตารางนี้ต้องระวังนิดหนึ่งครับ คนที่เริ่มเร็วมีทั้งเวลาที่เงินต้นลดลงนานกว่า <strong>และจำนวนครั้งที่ได้โปะมากกว่า</strong> ถ้าอยากแยกให้เห็นผลของเวลาอย่างเดียว ลองหยิบเงิน 2,000 บาทก้อนเดียวมาเทียบกันดู</p>
+<p>สมมติว่าเราโปะ 2,000 บาทครั้งเดียวในงวดที่ 180 กับเก็บไว้โปะงวดที่ 192 ระหว่างนั้นจ่ายค่างวดปกติเท่ากัน พอทั้งคู่จ่ายงวดที่ 192 เสร็จ คนที่โปะก่อนจะมียอดหนี้ต่ำกว่าอีกคนอยู่</p>
+<p><span class="math display">\[
+2{,}000\left[\left(1+\frac{0.05}{12}\right)^{12}-1\right]
+\approx102.32\ \text{บาท}
+\]</span></p>
+<p>นี่คือผลของการตัดเงินต้นเร็วขึ้นหนึ่งปี โดยทั้งสองคนใช้เงินโปะเท่ากันพอดี ตัวอย่างนี้ยังไม่ได้คิดผลตอบแทนที่อาจได้รับระหว่างเก็บเงินไว้หนึ่งปีนะครับ</p>
+</section>
+</section>
+<section id="home-loan" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="home-loan"><span class="header-section-number">6</span> ลองเทียบแผนผ่อนบ้านของคุณ</h2>
+<p>ผมตั้งค่าเริ่มต้นให้ตรงกับคำถามเปิดบท ลองดูยอดหนี้งวดที่ 180 แล้วเลื่อนไปงวดที่ 181 ซึ่งเป็นเดือนแรกที่โปะ จากนั้นเปลี่ยนช่อง <strong>เริ่มโปะงวดที่</strong> เป็น 1 เพื่อดูว่าถ้าจ่ายเพิ่มตั้งแต่แรกจะต่างกันแค่ไหน</p>
+<div id="loan5">
+<style>
+#loan5{box-sizing:border-box;font:inherit;color:#173047;background:#f3f8f8;border:1px solid #c8ddde;border-radius:16px;padding:clamp(12px,3vw,24px);margin:1rem 0;min-width:0;font-variant-numeric:tabular-nums}
+#loan5 *{box-sizing:border-box}
+#loan5 .f5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:12px}
+#loan5 label{display:block;font-weight:600;font-size:.91rem}
+#loan5 input{width:100%;padding:9px;border:1px solid #93afba;border-radius:7px;font:inherit;font-size:16px;color:#173047;background:white;accent-color:#08786f}
+#loan5 output{display:block;margin:16px 0;background:#173047;color:white;border-radius:10px;padding:14px;font-size:1rem;overflow-wrap:anywhere}
+#loan5 output strong{display:block;font-size:clamp(1.3rem,4vw,1.8rem);color:#95efdb}
+#loan5 .bar5{display:flex;height:19px;border-radius:5px;overflow:hidden;background:#ed9363;margin:10px 0}
+#loan5 .bar5 i{background:#08796f}
+#loan5 .data5{max-height:330px;overflow:auto;margin-top:8px}
+#loan5 table{white-space:nowrap;width:100%;font-size:.88rem;margin:0;background:white;color:#173047}
+#loan5 th,#loan5 td{text-align:right;padding:6px 9px;border-bottom:1px solid #dce6ea}
+#loan5 th{background:#dbeeee;position:sticky;top:0}
+#loan5 button{margin:.8rem .5rem 0 0;padding:9px 14px;border:0;border-radius:7px;background:#086b66;color:white;cursor:pointer;font:inherit}
+#loan5 button[type=reset]{background:#e1eced;color:#173047}
+#loan5 summary{cursor:pointer;font-weight:600;margin:.7rem 0}
+#loan5 small{display:block;line-height:1.65}
+</style>
+<form onsubmit="return false">
+<div class="f5">
+<label>ยอดกู้ (บาท)<input type="number" value="3000000" min="1" max="1000000000" step="any" required=""></label>
+<label>ดอกเบี้ย (% ต่อปี)<input type="number" value="5" min="0" max="30" step="any" required=""></label>
+<label>ผ่อนกี่ปีตามสัญญา<input type="number" value="30" min="1" max="50" required=""></label>
+<label>โปะเพิ่มต่อเดือน (บาท)<input type="number" value="2000" min="0" max="1000000000" step="any" required=""></label>
+<label>เริ่มโปะงวดที่<input type="number" value="181" min="1" max="600" required=""></label>
+</div>
+<output aria-live="polite"></output>
+<div class="result5">
+<div style="overflow:auto">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">เทียบแผน</th>
+<th data-quarto-table-cell-role="th">ตามสัญญา</th>
+<th data-quarto-table-cell-role="th">แผนโปะ</th>
+</tr>
+</thead>
+<tbody class="compare5">
+</tbody>
+</table>
+</div>
+<p><b>เงินต้นคงเหลือ</b><br><b style="color:#a35120">ส้ม · ตามสัญญา</b>　<b style="color:#08796f">เขียว · แผนโปะ</b></p>
+<div class="chart5"></div>
+<label>แผนโปะ งวดที่ <span></span><input type="range" min="1" max="360" value="180"></label>
+<div class="bar5" aria-hidden="true"><i></i></div>
+<div class="info5" aria-live="polite"></div>
+<details><summary>ตารางผ่อนชำระทุกงวด</summary>
+<div class="data5" tabindex="0">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">งวด</th>
+<th data-quarto-table-cell-role="th">ต้นงวด</th>
+<th data-quarto-table-cell-role="th">ยอดจ่าย</th>
+<th data-quarto-table-cell-role="th">ดอกเบี้ย</th>
+<th data-quarto-table-cell-role="th">ตัดต้น</th>
+<th data-quarto-table-cell-role="th">คงเหลือ</th>
+<th data-quarto-table-cell-role="th">โปะจริง (รวมในยอดจ่าย)</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</div>
+</details>
+<small>ใส่ยอดโปะ 0 เพื่อดูตารางปกติ ดอกเบี้ยคงที่ คิดรายเดือน จ่ายปลายงวด ไม่รวมค่าธรรมเนียม ตารางแสดงหน่วยบาท ปัดเศษเพื่อแสดงผลเท่านั้น</small>
+<button type="button">ดาวน์โหลดตารางแผนโปะ CSV</button></div>
+<button type="reset">คืนค่าเริ่มต้น</button></form>
+<script>
+(()=>{
+const root=document.getElementById("loan5"), q=s=>root.querySelector(s), fmt=x=>x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const inputs=[...root.querySelectorAll('input[type=number]')], slider=q('input[type=range]');
+let rows=[];
+const duration=m=>[Math.floor(m/12)?Math.floor(m/12)+' ปี':'',m%12?m%12+' เดือน':''].filter(Boolean).join(' ')||'0 เดือน';
+function show(){
+ const k=+slider.value,[,b,pay,i,d,end,extra]=rows[k-1];
+ const x=16+668*k/(+inputs[2].value*12);
+ q('.pointer5').setAttribute('x1',x);q('.pointer5').setAttribute('x2',x);
+ q('span').textContent=k+' / '+rows.length;
+ q('i').style.width=100*d/pay+'%';
+ q('.info5').innerHTML='จ่าย '+fmt(pay)+' บาท (รวมโปะ '+fmt(extra)+')<br><b style="color:#08796f">ตัดต้น '+fmt(d)+'</b> · <b style="color:#9d451e">ดอกเบี้ย '+fmt(i)+'</b><br>หนี้หลังจ่าย <b>'+fmt(end)+'</b> บาท';
+}
+function run(){
+ const [p,r,y,e,start]=inputs.map(x=>+x.value),n=y*12,j=r/1200,out=q('output');
+ inputs[4].disabled=e===0;
+ if(inputs.some(x=>!x.disabled&&!x.validity.valid)||e>0&&start>n){
+ q('.result5').hidden=true;out.textContent=e>0&&start>n?'ระยะผ่อนนี้มี '+n+' งวด กรุณาลดงวดเริ่มโปะ หรือใส่ยอดโปะ 0':'กรอกยอดกู้ 1–1,000,000,000 บาท ดอกเบี้ย 0–30% ผ่อน 1–50 ปีเต็ม เงินโปะ 0–1,000,000,000 บาท และงวดเริ่มโปะเป็นจำนวนเต็มตั้งแต่ 1';return}
+ q('.result5').hidden=false;
+ const a=j?p*j/(-Math.expm1(-n*Math.log1p(j))):p/n;
+ function plan(extra){
+  let b=p,sum=0;const data=[];
+  for(let t=1;t<=n&&b>0;t++){
+   const i=b*j,limit=a+(t>=start?extra:0);
+   const d=t===n||b+i<=limit+1e-7?b:limit-i;
+   const pay=i+d;
+   data.push([t,b,pay,i,d,b-d,t>=start&&extra?Math.min(extra,Math.max(0,pay-a)):0]);sum+=i;b-=d;
+  }
+  return {sum,data}
+ }
+ const base=plan(0),plus=plan(e);rows=plus.data;
+ const m=rows.length,saved=Math.max(0,base.sum-plus.sum);
+ out.innerHTML='ประหยัดดอกเบี้ย (บาท)<strong>'+fmt(saved)+'</strong>ปิดหนี้เร็วขึ้น '+duration(n-m)+'<br>ค่างวดปกติ '+fmt(a)+' บาท<br>งวดสุดท้ายจ่าย '+fmt(rows[m-1][2])+' บาท';
+ q('.compare5').innerHTML=[['ระยะผ่อน',duration(n),duration(m)],['ดอกเบี้ยรวม',fmt(base.sum),fmt(plus.sum)],['จ่ายรวม',fmt(p+base.sum),fmt(p+plus.sum)]].map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+ const points=arr=>'16,16 '+arr.map(row=>(16+668*row[0]/n).toFixed(2)+','+(206-190*row[5]/p).toFixed(2)).join(' ');
+ q('.chart5').innerHTML='<svg viewBox="0 0 700 246" width="100%" role="img" aria-label="เงินต้นคงเหลือรายเดือน แผนปกติเทียบแผนโปะ"><path stroke="#b4c7cb" fill="none" d="M16 16V206H684 M16 111H684"/><polyline stroke="#d57639" fill="none" stroke-width="5" points="'+points(base.data)+'"/><polyline stroke="#08796f" fill="none" stroke-width="5" points="'+points(rows)+'"/><line class="pointer5" stroke="#173047" stroke-dasharray="6 4" stroke-width="3" y1="8" y2="206"/><g font-size="22" fill="#173047"><text x="16" y="237">วันกู้</text><text x="684" y="237" text-anchor="end">ปีที่ '+y+'</text></g></svg>';
+ slider.max=m;slider.value=Math.min(+slider.value,m);
+ q('.data5 tbody').innerHTML=rows.map(row=>'<tr>'+row.map((v,k)=>'<td>'+(k?fmt(v):v)+'</td>').join('')+'</tr>').join('');
+ show()
+}
+inputs.forEach(x=>x.oninput=run);slider.oninput=show;
+q('form').onreset=()=>setTimeout(()=>{slider.max=360;slider.value=180;run()},0);
+q('button[type=button]').onclick=()=>{
+const csv=['งวด,ต้นงวด,ยอดจ่าย,ดอกเบี้ย,ตัดต้น,คงเหลือ,โปะจริง (รวมในยอดจ่าย)',...rows.map(r=>r.map((x,k)=>k?x.toFixed(2):x).join(','))].join('\r\n');
+const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));link.download='mortgage.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+};run()
+})();
+</script>
+</div>
+<p>ถ้าอยากลองกับบ้านของตัวเอง ให้ใช้ <strong>ยอดเงินต้นคงเหลือวันนี้</strong> กับ <strong>จำนวนปีที่เหลือ</strong> แล้วเลือกเริ่มโปะงวดที่ 1 ถ้าจะเริ่มจ่ายเพิ่มเดือนหน้า เครื่องมือนี้รับจำนวนปีเต็มและคำนวณค่างวดใหม่จากข้อมูลที่กรอก ลองเช็กก่อนว่าตรงกับค่างวดตามสัญญาของคุณแค่ไหนครับ</p>
+<p>สำหรับบ้านหลังที่เราคุยกันตั้งแต่ต้นบท ลองกลับไปดูตัวเลข 8.33 บาทอีกครั้ง นั่นคือดอกเบี้ยที่ประหยัดได้แค่เดือนแรกหลังโปะ พอเราจ่ายเพิ่มทุกเดือนและยังคงค่างวดเดิมไว้ ผลที่เห็นชัดที่สุดในตารางคือ <strong>งวดที่ 334 ถึง 360 หายไปจากตาราง</strong> เราจึงมีเวลาอีก 27 เดือนที่ไม่ต้องกันเงินเดือนมาผ่อนบ้านหลังนี้แล้วครับ</p>
+<p><a href="../../posts/multiple-cash-flows/index.html">← EP04 การประเมินมูลค่ากระแสเงินสดหลายงวด</a></p>
+<section id="อานเพมเตม" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="อานเพมเตม"><span class="header-section-number">6.1</span> อ่านเพิ่มเติม</h3>
+<ul>
+<li><a href="https://www.bot.or.th/th/satang-story/rights-responsibility/effectiverate.html">ธนาคารแห่งประเทศไทย — ดอกเบี้ยเงินกู้แบบลดต้นลดดอก</a></li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mstanawut06\.github\.io\/applied-analytics-lab\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Applied Analytics Lab · Personal knowledge project</p>
+<div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
