@@ -1,0 +1,20 @@
+[
+  {
+    "listing": "/index.html",
+    "items": [
+      "/posts/continuous-compounding/index.html",
+      "/posts/effective-interest-rate/index.html",
+      "/posts/multiple-cash-flows/index.html",
+      "/posts/time-value-of-money/index.html"
+    ]
+  },
+  {
+    "listing": "/articles.html",
+    "items": [
+      "/posts/continuous-compounding/index.html",
+      "/posts/effective-interest-rate/index.html",
+      "/posts/multiple-cash-flows/index.html",
+      "/posts/time-value-of-money/index.html"
+    ]
+  }
+]

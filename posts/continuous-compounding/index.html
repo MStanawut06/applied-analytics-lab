@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Tanawut Satniyom">
+<meta name="description" content="จากทบต้นวันละครั้งเป็นวินาทีละครั้ง เงินฝาก 100,000 บาทจะเพิ่มอีกเท่าไร? ลองหาคำตอบแล้วดูว่าทำไม 5% กับ 4.879% จึงให้ผลตอบแทนเท่ากันได้">
+
+<title>จากการทบต้นรายปีสู่การทบต้นแบบต่อเนื่อง – Applied Analytics Lab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/cookie-consent/cookie-consent.js"></script>
+<link href="../../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-574f58f4068bb8f43535e6e9c10c5508.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-K3B0JMLGBD"></script>
+
+<script type="text/plain" cookie-consent="tracking">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-K3B0JMLGBD', { 'anonymize_ip': true});
+</script>
+
+<script type="text/javascript" charset="UTF-8">
+document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({
+  "notice_banner_type":"headline",
+  "consent_type":"express",
+  "palette":"light",
+  "language":"en",
+  "page_load_consent_levels":["strictly-necessary"],
+  "notice_banner_reject_button_hide":false,
+  "preferences_center_close_button_hide":false,
+  "website_name":""
+  ,
+"language":"th"
+  });
+});
+</script> 
+  
+<style>
+#title-block-header {
+  display: flex;
+  flex-direction: column;
+}
+#title-block-header > .description {
+  order: 5;
+  margin-top: 1rem;
+}
+#title-block-header .quarto-title-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  width: 100%;
+  margin-top: .75rem;
+}
+#title-block-header .quarto-title-meta > div:has(.date) {
+  margin-left: auto;
+  text-align: right;
+}
+#title-block-header .quarto-title-meta > div:has(.date) .quarto-title-meta-heading {
+  font-size: .68rem;
+}
+#title-block-header .quarto-title-meta .date {
+  font-size: .82rem;
+  color: #536477;
+  margin-bottom: 0;
+}
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Applied Analytics Lab</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../articles.html"> 
+<span class="menu-text">Articles</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About Me</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">สารบัญ</h2>
+   
+  <ul>
+  <li><a href="#จากปละครงเปนวนาทละครง" id="toc-จากปละครงเปนวนาทละครง" class="nav-link active" data-scroll-target="#จากปละครงเปนวนาทละครง"><span class="header-section-number">1</span> จากปีละครั้งเป็นวินาทีละครั้ง</a></li>
+  <li><a href="#ทำไมทบตนถขน-แตไดเงนเพมนอยลง" id="toc-ทำไมทบตนถขน-แตไดเงนเพมนอยลง" class="nav-link" data-scroll-target="#ทำไมทบตนถขน-แตไดเงนเพมนอยลง"><span class="header-section-number">2</span> ทำไมทบต้นถี่ขึ้น แต่ได้เงินเพิ่มน้อยลง?</a></li>
+  <li><a href="#จำนวน-e-มาจากไหน" id="toc-จำนวน-e-มาจากไหน" class="nav-link" data-scroll-target="#จำนวน-e-มาจากไหน"><span class="header-section-number">3</span> จำนวน e มาจากไหน?</a>
+  <ul class="collapse">
+  <li><a href="#แลวถาดอกเบยเปน-5-ละ" id="toc-แลวถาดอกเบยเปน-5-ละ" class="nav-link" data-scroll-target="#แลวถาดอกเบยเปน-5-ละ"><span class="header-section-number">3.1</span> แล้วถ้าดอกเบี้ยเป็น 5% ล่ะ?</a></li>
+  </ul></li>
+  <li><a href="#จากหนงปไปสสตรทบตนแบบตอเนอง" id="toc-จากหนงปไปสสตรทบตนแบบตอเนอง" class="nav-link" data-scroll-target="#จากหนงปไปสสตรทบตนแบบตอเนอง"><span class="header-section-number">4</span> จากหนึ่งปีไปสู่สูตรทบต้นแบบต่อเนื่อง</a></li>
+  <li><a href="#ดอกเบย-5-กบ-4.879-ใหเงนเทากนไดอยางไร" id="toc-ดอกเบย-5-กบ-4.879-ใหเงนเทากนไดอยางไร" class="nav-link" data-scroll-target="#ดอกเบย-5-กบ-4.879-ใหเงนเทากนไดอยางไร"><span class="header-section-number">5</span> ดอกเบี้ย 5% กับ 4.879% ให้เงินเท่ากันได้อย่างไร?</a></li>
+  <li><a href="#ลองเปลยนจำนวนรอบดวยตวเอง" id="toc-ลองเปลยนจำนวนรอบดวยตวเอง" class="nav-link" data-scroll-target="#ลองเปลยนจำนวนรอบดวยตวเอง"><span class="header-section-number">6</span> ลองเปลี่ยนจำนวนรอบด้วยตัวเอง</a></li>
+  <li><a href="#ถาวนนเรายงไมมเงน-100000-บาทละ" id="toc-ถาวนนเรายงไมมเงน-100000-บาทละ" class="nav-link" data-scroll-target="#ถาวนนเรายงไมมเงน-100000-บาทละ"><span class="header-section-number">7</span> ถ้าวันนี้เรายังไม่มีเงิน 100,000 บาทล่ะ?</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">จากการทบต้นรายปีสู่การทบต้นแบบต่อเนื่อง</h1>
+<p class="subtitle lead">Continuous Compounding</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Finance</div>
+    <div class="quarto-category">Financial Mathematics</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    จากทบต้นวันละครั้งเป็นวินาทีละครั้ง เงินฝาก 100,000 บาทจะเพิ่มอีกเท่าไร? ลองหาคำตอบแล้วดูว่าทำไม 5% กับ 4.879% จึงให้ผลตอบแทนเท่ากันได้
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Tanawut Satniyom </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">13 ธันวาคม 2569</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>ถ้าธนาคารโทรมาบอกว่าจะเพิ่มความถี่ในการทบต้นให้คุณ จากเดิมวันละครั้งเป็น <strong>วินาทีละครั้ง</strong> โดยยังให้ดอกเบี้ย 5% ต่อปีเท่าเดิม คุณคิดว่าเงินฝาก 100,000 บาทจะได้ดอกเบี้ยเพิ่มขึ้นปีละเท่าไรครับ?</p>
+<p>ลองเดาตัวเลขไว้ในใจก่อน อาจจะสัก 100 บาท 10 บาท หรือ 1 บาท</p>
+<p>ผมลองคำนวณดูแล้ว ได้เพิ่มประมาณ <strong>36 สตางค์</strong> ครับ</p>
+<p>ในหนึ่งปี เราเพิ่มจำนวนรอบทบต้นจาก 365 รอบ เป็นกว่า 31 ล้านรอบ แต่ดอกเบี้ยที่ได้เพิ่มยังไม่ถึงบาท แล้วถ้าเราแบ่งเวลาให้สั้นลงไปอีกเรื่อย ๆ เงินในบัญชีจะมีวันเกิน 105,128 บาทไหม?</p>
+<section id="จากปละครงเปนวนาทละครง" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="จากปละครงเปนวนาทละครง"><span class="header-section-number">1</span> จากปีละครั้งเป็นวินาทีละครั้ง</h2>
+<p>ใน<a href="../../posts/effective-interest-rate/index.html">บทที่แล้ว</a> เราเริ่มจากเงินฝาก 100,000 บาท อัตราดอกเบี้ยที่ประกาศ (Nominal Rate) 5% ต่อปี และนำดอกเบี้ยทุกงวดกลับไปฝากต่อในอัตราเดิม คราวนี้ผมจะใช้เงื่อนไขเดียวกัน กำหนดให้หนึ่งปีมี 365 วัน แบ่งทุกงวดให้ยาวเท่ากัน และไม่ปัดเศษระหว่างทาง</p>
+<p>ถ้าทบต้นปีละ <span class="math inline">\(m\)</span> ครั้ง แต่ละงวดจะได้ดอกเบี้ยในอัตรา <span class="math inline">\(0.05/m\)</span> เมื่อครบปีเราจึงมีเงิน</p>
+<p><span class="math display">\[
+FV_m=100{,}000\left(1+\frac{0.05}{m}\right)^m
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">ทบต้น</th>
+<th style="text-align: right;">จำนวนครั้งต่อปี</th>
+<th style="text-align: right;">ยอดครบปี (บาท)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ทุกปี</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">105,000.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ทุกครึ่งปี</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">105,062.5000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ทุกไตรมาส</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">105,094.5337</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ทุกเดือน</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">105,116.1898</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ทุกวัน</td>
+<td style="text-align: right;">365</td>
+<td style="text-align: right;">105,126.7496</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ทุกชั่วโมง</td>
+<td style="text-align: right;">8,760</td>
+<td style="text-align: right;">105,127.0946</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ทุกนาที</td>
+<td style="text-align: right;">525,600</td>
+<td style="text-align: right;">105,127.1094</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ทุกวินาที</td>
+<td style="text-align: right;">31,536,000</td>
+<td style="text-align: right;">105,127.1096</td>
+</tr>
+</tbody>
+</table>
+<p>ผมตั้งใจแสดงทศนิยมสี่ตำแหน่ง เพราะถ้าแสดงแค่สตางค์ สองแถวสุดท้ายจะกลายเป็น 105,127.11 บาทเท่ากัน ทั้งที่ตัวเลขยังขยับอยู่เล็กน้อย</p>
+<p>ลองดูแค่การเปลี่ยนจากรายวันเป็นรายชั่วโมง เราได้เพิ่มราว 34.5 สตางค์ จากรายชั่วโมงเป็นรายวินาทีได้เพิ่มอีกประมาณ 1.5 สตางค์ ส่วนใหญ่ของเงิน 36 สตางค์ที่เราตามหาจึงมาจากการแบ่งวันออกเป็นชั่วโมงเท่านั้นเอง</p>
+</section>
+<section id="ทำไมทบตนถขน-แตไดเงนเพมนอยลง" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="ทำไมทบตนถขน-แตไดเงนเพมนอยลง"><span class="header-section-number">2</span> ทำไมทบต้นถี่ขึ้น แต่ได้เงินเพิ่มน้อยลง?</h2>
+<p>ลองหยิบเวลามาหนึ่งวันแล้วแบ่งครึ่งครับ ถ้าเงินต้นตอนเช้าคือ <span class="math inline">\(P\)</span> และอัตราดอกเบี้ยต่อวันคือ <span class="math inline">\(i\)</span> เราเปรียบเทียบยอดตอนสิ้นวันได้แบบนี้</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">วิธีทบต้น</th>
+<th style="text-align: left;">ยอดสิ้นวัน</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ครั้งเดียวตอนสิ้นวัน</td>
+<td style="text-align: left;"><span class="math inline">\(P(1+i)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ตอนเที่ยงและสิ้นวัน</td>
+<td style="text-align: left;"><span class="math inline">\(P(1+i/2)^2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>พอเราลบยอดแรกออกจากยอดที่สอง จะเหลือ</p>
+<p><span class="math display">\[
+P\left(1+\frac{i}{2}\right)^2-P(1+i)
+=P\frac{i^2}{4}
+\]</span></p>
+<p>เงินส่วนนี้มาจากดอกเบี้ยครึ่งวันเช้าที่ได้ไปสร้างดอกเบี้ยต่ออีกครึ่งวันบ่าย ลองแทน <span class="math inline">\(P=100{,}000\)</span> และ <span class="math inline">\(i=0.05/365\)</span> ดูครับ</p>
+<p><span class="math display">\[
+\frac{100{,}000}{4}\left(\frac{0.05}{365}\right)^2
+\approx 0.000469\text{ THB}
+\]</span></p>
+<p>การเพิ่มรอบทบต้นตอนเที่ยงของวันแรกทำให้เราได้เงินเพิ่มไม่ถึงหนึ่งในสิบของสตางค์ ยิ่งแบ่งงวดให้สั้นลง ดอกเบี้ยก้อนที่เพิ่งได้รับก็ยิ่งเล็กลง แถมเวลาที่ก้อนนั้นจะสร้างดอกเบี้ยก่อนจบงวดเดิมก็สั้นลงด้วย</p>
+<p>แล้วตัวเลขที่ยอดปลายปีกำลังเข้าใกล้อยู่คือเท่าไรกันแน่?</p>
+</section>
+<section id="จำนวน-e-มาจากไหน" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="จำนวน-e-มาจากไหน"><span class="header-section-number">3</span> จำนวน e มาจากไหน?</h2>
+<p>ขอพักเงินฝาก 100,000 บาทไว้สักครู่ แล้วลองทำโจทย์ที่ตัวเลขน้อยลงหน่อยครับ สมมติว่าเรามีเงิน <strong>1 บาท</strong> และได้ดอกเบี้ย <strong>100% ต่อปี</strong> ผมเลือกตัวเลขนี้เพราะเมื่อแทนค่าลงในสูตร เราจะเหลือเพียง</p>
+<p><span class="math display">\[
+\left(1+\frac{1}{m}\right)^m
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">จำนวนครั้งที่ทบต้นในหนึ่งปี</th>
+<th style="text-align: right;">เงินปลายปี (บาท)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2.250000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2.593742</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">2.704814</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">2.716924</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1,000,000</td>
+<td style="text-align: right;">2.718280</td>
+</tr>
+</tbody>
+</table>
+<p>ถ้าทบต้นปีละครั้ง เราได้เงินต้น 1 บาทกับดอกเบี้ยอีก 1 บาท รวมเป็น 2 บาท ถ้าแบ่งเป็นสองงวด สิ้นงวดแรกเรามี 1.50 บาท ครึ่งปีหลังได้อีก 50% ของ 1.50 บาท ยอดจึงเพิ่มเป็น 2.25 บาท</p>
+<p>เมื่อเพิ่มจำนวนงวดไปเรื่อย ๆ ยอดเงินจะเข้าใกล้ค่าคงที่ค่าหนึ่งซึ่งนักคณิตศาสตร์เรียกว่า <span class="math inline">\(e\)</span> เขียนด้วยสัญลักษณ์ลิมิต (Limit) ได้ว่า</p>
+<p><span class="math display">\[
+\boxed{e=\lim_{m\to\infty}\left(1+\frac{1}{m}\right)^m}
+\approx 2.718281828
+\]</span></p>
+<p>คำว่า “ลิมิต” ในที่นี้บอกว่า อยากให้ยอดปลายปีใกล้ <span class="math inline">\(e\)</span> แค่ไหน เราก็เลือกจำนวนรอบให้มากพอจนส่วนต่างเล็กกว่าที่กำหนดได้ ตัวอย่างเช่น ถ้ายอมให้คลาดเคลื่อนไม่เกินหนึ่งสตางค์ ทบต้น 100 ครั้งยังไม่พอ แต่ 1,000 ครั้งก็เพียงพอแล้วสำหรับเงินต้น 1 บาทในโจทย์นี้</p>
+<section id="แลวถาดอกเบยเปน-5-ละ" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="แลวถาดอกเบยเปน-5-ละ"><span class="header-section-number">3.1</span> แล้วถ้าดอกเบี้ยเป็น 5% ล่ะ?</h3>
+<p>คำถามต่อมาคือ จาก 100% เราจะกลับไปหา 5% ได้อย่างไร ลองสังเกตว่า <span class="math inline">\(0.05=1/20\)</span> เราจึงเขียนตัวคูณของเงินฝากเดิมได้แบบนี้</p>
+<p><span class="math display">\[
+\begin{aligned}
+\left(1+\frac{0.05}{m}\right)^m
+&amp;=\left(1+\frac{1}{20m}\right)^m \\
+&amp;=\left[\left(1+\frac{1}{20m}\right)^{20m}\right]^{1/20}
+\end{aligned}
+\]</span></p>
+<p>บรรทัดสุดท้ายผมคูณเลขชี้กำลังด้วย 20 แล้วถอดรากที่ 20 เพื่อให้ค่าเท่าเดิม ทีนี้ลองมองเฉพาะส่วนในวงเล็บเหลี่ยมครับ ตัวเลขที่อยู่ใต้เศษ 1 กับเลขชี้กำลังกลายเป็น <span class="math inline">\(20m\)</span> เหมือนกันพอดี</p>
+<p>เมื่อ <span class="math inline">\(m\)</span> เพิ่มขึ้นเรื่อย ๆ ส่วนในวงเล็บเหลี่ยมจึงเข้าใกล้ <span class="math inline">\(e\)</span> เหลือเพียงยกกำลัง <span class="math inline">\(1/20\)</span> เท่านั้น เราก็ได้คำตอบของโจทย์ต้นบทแล้ว</p>
+<p><span class="math display">\[
+100{,}000\,e^{0.05}\approx105{,}127.109638
+\]</span></p>
+<p>ดังนั้น ต่อให้แบ่งเวลาให้สั้นกว่าวินาทีอีกแค่ไหน <strong>ยอดปลายปีก็ไม่ถึง 105,128 บาท</strong> ตราบใดที่ยังคงอัตรา 5% และเงื่อนไขอื่นไว้เหมือนเดิม</p>
+<div class="cell">
+<details class="code-fold">
+<summary>ดูวิธีคำนวณด้วย R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">100000</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">1000</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>fv <span class="ot">&lt;-</span> p <span class="sc">*</span> <span class="fu">exp</span>(m <span class="sc">*</span> <span class="fu">log1p</span>(r <span class="sc">/</span> m))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>limit <span class="ot">&lt;-</span> p <span class="sc">*</span> <span class="fu">exp</span>(r)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">4.3</span>, <span class="fl">5.7</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(m, fv, <span class="at">type =</span> <span class="st">"n"</span>, <span class="at">log =</span> <span class="st">"x"</span>, <span class="at">axes =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Compounding periods per year"</span>, <span class="at">ylab =</span> <span class="st">""</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">104995</span>, <span class="dv">105150</span>))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>ticks <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">105000</span>, <span class="dv">105125</span>, <span class="dv">25</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> ticks, <span class="at">col =</span> <span class="st">"#E4EBEF"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>, <span class="at">at =</span> ticks, <span class="at">labels =</span> <span class="fu">format</span>(ticks, <span class="at">big.mark =</span> <span class="st">","</span>), <span class="at">tick =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"10"</span>, <span class="st">"100"</span>, <span class="st">"1,000"</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> limit, <span class="at">col =</span> <span class="st">"#AD531B"</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="dv">24</span>, <span class="dv">105140</span>, <span class="st">"Continuous: 105,127.11 THB"</span>, <span class="at">col =</span> <span class="st">"#954216"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(m, fv, <span class="at">col =</span> <span class="st">"#087E83"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">12</span>, <span class="dv">365</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(idx, fv[idx], <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#173047"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(idx, fv[idx], <span class="fu">c</span>(<span class="st">"Annual"</span>, <span class="st">"Half-yearly"</span>, <span class="st">"Quarterly"</span>, <span class="st">"Monthly"</span>, <span class="st">"Daily"</span>),</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>     <span class="at">pos =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">offset =</span> .<span class="dv">65</span>, <span class="at">cex =</span> .<span class="dv">84</span>, <span class="at">col =</span> <span class="st">"#173047"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-limit" class="quarto-float quarto-figure quarto-figure-center anchored" alt="ยอดเงินเพิ่มขึ้นเร็วในช่วงแรกและค่อย ๆ เข้าใกล้ 105,127.11 บาท">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-limit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-limit-1.png" class="img-fluid figure-img" alt="ยอดเงินเพิ่มขึ้นเร็วในช่วงแรกและค่อย ๆ เข้าใกล้ 105,127.11 บาท" width="720">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-limit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: ยอดปลายปีเข้าใกล้เส้นประเมื่อเพิ่มจำนวนรอบทบต้น แกนนอนแต่ละช่วงเพิ่มจำนวนรอบเป็น 10 เท่า
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="จากหนงปไปสสตรทบตนแบบตอเนอง" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="จากหนงปไปสสตรทบตนแบบตอเนอง"><span class="header-section-number">4</span> จากหนึ่งปีไปสู่สูตรทบต้นแบบต่อเนื่อง</h2>
+<p>ถ้าเปลี่ยนจาก 5% เป็นอัตรารายปี <span class="math inline">\(r\)</span> และฝากนาน <span class="math inline">\(t\)</span> ปี เราจะมีจำนวนงวดทั้งหมด <span class="math inline">\(mt\)</span> งวด เมื่อลองจัดรูปแบบเดียวกับเมื่อสักครู่ สำหรับ <span class="math inline">\(r&gt;0\)</span> จะได้</p>
+<p><span class="math display">\[
+\left(1+\frac{r}{m}\right)^{mt}
+=\left[\left(1+\frac{1}{m/r}\right)^{m/r}\right]^{rt}
+\]</span></p>
+<p>เมื่อจำนวนครั้งต่อปีเพิ่มขึ้นโดยไม่มีที่สิ้นสุด เราเรียกกรณีนี้ว่า <strong>การทบต้นแบบต่อเนื่อง (Continuous Compounding)</strong> และเขียนมูลค่าในอนาคตได้เป็น</p>
+<p><span class="math display">\[
+\boxed{FV=PV\,e^{rt}}
+\]</span></p>
+<p>ในสูตรนี้ <span class="math inline">\(r\)</span> คืออัตราต่อปีแบบทบต้นต่อเนื่อง เขียนเป็นทศนิยม ส่วน <span class="math inline">\(t\)</span> วัดเป็นปี ถ้าฝาก 6 เดือน เราแทน <span class="math inline">\(t=0.5\)</span> ได้เลย</p>
+<p><span class="math display">\[
+100{,}000\,e^{0.05(0.5)}\approx102{,}531.51
+\]</span></p>
+<p>ถ้าฝากต่ออีกครึ่งปี เงินจำนวนนี้จะถูกคูณด้วย <span class="math inline">\(e^{0.025}\)</span> อีกครั้ง เราจึงได้ <span class="math inline">\(e^{0.025}e^{0.025}=e^{0.05}\)</span> พอดี นี่เป็นข้อดีอย่างหนึ่งของการเขียนในรูปเลขยกกำลัง เราต่อช่วงเวลาเข้าด้วยกันได้ด้วยการบวกเลขชี้กำลัง</p>
+</section>
+<section id="ดอกเบย-5-กบ-4.879-ใหเงนเทากนไดอยางไร" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="ดอกเบย-5-กบ-4.879-ใหเงนเทากนไดอยางไร"><span class="header-section-number">5</span> ดอกเบี้ย 5% กับ 4.879% ให้เงินเท่ากันได้อย่างไร?</h2>
+<p>ย้อนกลับไปที่ข้อควรระวังเรื่องการบอกอัตราดอกเบี้ยจากบทที่แล้วครับ สมมติว่าคุณเห็นข้อเสนอสองแบบ</p>
+<ul>
+<li>บัญชี A ให้ 5% ต่อปี ทบต้นปีละครั้ง</li>
+<li>บัญชี B ให้ 5% ต่อปี ทบต้นแบบต่อเนื่อง</li>
+</ul>
+<p>ถ้าอยากรู้ว่าบัญชี B ให้ผลตอบแทนจริงกี่เปอร์เซ็นต์ในหนึ่งปี ให้นำยอดปลายปีหารเงินต้นแล้วลบ 1 ตามนิยามของ EAR</p>
+<p><span class="math display">\[
+EAR=\frac{PV\,e^r}{PV}-1=e^r-1
+\]</span></p>
+<p>แทน <span class="math inline">\(r=0.05\)</span> จะได้ <span class="math inline">\(EAR\approx5.12711\%\)</span> ดังนั้นบัญชี B จึงให้ดอกเบี้ยมากกว่าบัญชี A ประมาณ 127.11 บาทต่อเงินต้น 100,000 บาท</p>
+<p>ทีนี้ลองเปลี่ยนคำถามครับ ถ้าต้องการให้บัญชี B มียอดปลายปี <strong>105,000 บาทเท่ากับ A</strong> เราควรเปลี่ยนอัตราของ B เป็นเท่าไร?</p>
+<p><span class="math display">\[
+100{,}000\,e^r=105{,}000
+\quad\Rightarrow\quad e^r=1.05
+\]</span></p>
+<p>ตรงนี้เราทราบคำตอบของการยกกำลังแล้วว่าเท่ากับ 1.05 แต่สิ่งที่เราอยากรู้คือ <strong>ต้องยกกำลังเท่าไร</strong> ฟังก์ชันที่ตอบคำถามนี้คือ Natural Logarithm หรือ <span class="math inline">\(\ln\)</span></p>
+<p><span class="math display">\[
+r=\ln(1.05)\approx0.04879016
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">วิธีระบุอัตรา</th>
+<th style="text-align: right;">EAR</th>
+<th style="text-align: right;">เงินปลายปี (บาท)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">5% ทบต้นรายปี</td>
+<td style="text-align: right;">5.00000%</td>
+<td style="text-align: right;">105,000.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ประมาณ 4.879016% ทบต้นต่อเนื่อง</td>
+<td style="text-align: right;">5.00000%</td>
+<td style="text-align: right;">105,000.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5% ทบต้นต่อเนื่อง</td>
+<td style="text-align: right;">5.12711%</td>
+<td style="text-align: right;">105,127.11</td>
+</tr>
+</tbody>
+</table>
+<p><em>แถวที่สองใช้ค่าเต็มของ <span class="math inline">\(\ln(1.05)\)</span> ในการคำนวณ</em></p>
+<p>สองแถวแรกให้เงินเท่ากันเพราะเรากำหนดยอดปลายปีไว้ก่อนแล้วค่อยหาอัตราที่สอดคล้องกัน ส่วนแถวแรกกับแถวสุดท้าย เราคงตัวเลข 5% ไว้แล้วเปลี่ยนวิธีทบต้น ผลที่ได้จึงต่างกัน</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="ถ้าจำทิศทางการแปลงอัตราสลับกัน">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ถ้าจำทิศทางการแปลงอัตราสลับกัน
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ลองเริ่มจากเงิน 1 บาท เมื่อครบปีจะมีเงิน <span class="math inline">\(1+EAR\)</span> บาท หรือเขียนอีกแบบได้ว่า <span class="math inline">\(e^r\)</span> บาท ตั้งสองจำนวนนี้ให้เท่ากัน แล้วเลือกแก้สมการหาค่าที่ต้องการ</p>
+<p><span class="math display">\[
+EAR=e^r-1 \qquad r=\ln(1+EAR)
+\]</span></p>
+<p>ใน Excel ลองพิมพ์ <code>=EXP(5%)-1</code> และ <code>=LN(1+5%)</code> แล้วตั้งรูปแบบเซลล์เป็นเปอร์เซ็นต์ เปรียบเทียบผลที่ได้กับตารางด้านบนครับ</p>
+</div>
+</div>
+</section>
+<section id="ลองเปลยนจำนวนรอบดวยตวเอง" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="ลองเปลยนจำนวนรอบดวยตวเอง"><span class="header-section-number">6</span> ลองเปลี่ยนจำนวนรอบด้วยตัวเอง</h2>
+<p>ลองเริ่มจากทบต้นรายวัน แล้วเปลี่ยนเป็นรายชั่วโมงและรายวินาที สังเกตส่วนต่างในช่องสุดท้าย ผมแสดงตัวเลขหน่วยเล็กกว่าสตางค์ไว้ด้วย เพื่อให้เห็นว่ายอดเงินยังเข้าใกล้ลิมิตได้อีกแค่ไหน</p>
+<div id="cc-lab" lang="th">
+<style>
+#cc-lab{background:#f1f8f7;color:#173047;border:1px solid #cce1de;border-radius:16px;padding:clamp(1rem,3vw,1.5rem)}
+#cc-lab .inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:.85rem}
+#cc-lab :is(input,select,button){font:inherit;border-radius:7px;padding:.45rem;border:1px solid #87a9aa}
+#cc-lab :is(input,select){width:100%;display:block;box-sizing:border-box;background:white;color:#173047}
+#cc-lab output{display:block;margin:1rem 0;overflow-wrap:anywhere}
+#cc-lab output div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .8rem;padding:.45rem 0;border-bottom:1px solid #cce1de;font-variant-numeric:tabular-nums}
+#cc-lab output b{color:#07645f}
+#cc-lab button{background:#173047;color:white;cursor:pointer;padding-inline:1rem}
+</style>
+<div class="inputs">
+<label>เงินต้น (บาท)<input type="number" value="100000" min="0" max="1000000000" step="any"></label>
+<label>อัตราต่อปี (%)<input type="number" value="5" min="0" max="100" step="any"></label>
+<label>ทบต้น<select><option value="1">ทุกปี</option><option value="2">ทุกครึ่งปี</option><option value="4">ทุกไตรมาส</option><option value="12">ทุกเดือน</option><option value="365" selected="">ทุกวัน</option><option value="8760">ทุกชั่วโมง</option><option value="525600">ทุกนาที</option><option value="31536000">ทุกวินาที</option></select></label>
+</div>
+<output aria-live="polite"></output>
+<button type="button">คืนค่าเริ่มต้น</button>
+<noscript>เปิด JavaScript เพื่อทดลองคำนวณ</noscript>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById("cc-lab");
+ const fields=[...root.querySelectorAll("input,select")];
+ const init=fields.map(x=>x.value), out=root.querySelector("output");
+ const fmt=(v,d)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+ function update(){
+  if(fields.some(x=>x.value===""||!x.validity.valid)){
+   out.textContent="กรอกเงินต้นตั้งแต่ 0 ถึง 1,000,000,000 บาท และอัตรา 0 ถึง 100%";return;
+  }
+  const [p,j,m]=fields.map(x=>Number(x.value));
+  const r=j/100, k=m*Math.log1p(r/m), fv=p*Math.exp(k), limit=p*Math.exp(r);
+  const gap=fv*Math.expm1(Math.max(0,r-k));
+  const row=(label,value)=>"<div><span>"+label+"</span><b>"+value+"</b></div>";
+  out.innerHTML=row("ยอดครบปีตามงวดที่เลือก",fmt(fv,6)+" บาท")+
+   row("ยอดครบปีแบบต่อเนื่อง",fmt(limit,6)+" บาท")+
+   row("EAR แบบต่อเนื่อง",fmt(100*Math.expm1(r),6)+"%")+
+   row("ส่วนต่างจากการทบต้นแบบต่อเนื่อง",gap>0&&gap<1e-8?"น้อยกว่า 0.000001 สตางค์":fmt(100*gap,6)+" สตางค์");
+ }
+ root.addEventListener("input",update);
+ root.querySelector("button").onclick=()=>{fields.forEach((x,i)=>x.value=init[i]);update()};
+ update();
+})();
+</script>
+<p><em>คำนวณระยะเวลาหนึ่งปี โดยใช้อัตราตัวเลขเดียวกันทั้งสองวิธี ไม่รวมภาษีและค่าธรรมเนียม ส่วนต่างคำนวณก่อนปัดเศษ</em></p>
+</section>
+<section id="ถาวนนเรายงไมมเงน-100000-บาทละ" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="ถาวนนเรายงไมมเงน-100000-บาทละ"><span class="header-section-number">7</span> ถ้าวันนี้เรายังไม่มีเงิน 100,000 บาทล่ะ?</h2>
+<p>ตลอดบทนี้เราเริ่มจากเงินวันนี้แล้วคำนวณไปข้างหน้า ลองกลับด้านเป็นโจทย์ที่เราจะเจอบ่อยขึ้นในการประเมินมูลค่าตราสารหนี้ครับ</p>
+<p>สมมติว่าอีก 3 ปีเราจะได้รับเงิน 100,000 บาทเพียงครั้งเดียว ถ้าอัตราคิดลดสำหรับระยะ 3 ปีเท่ากับ 5% ต่อปีแบบทบต้นต่อเนื่อง เงินก้อนนี้มีมูลค่าวันนี้เท่าไร?</p>
+<p>เริ่มจาก <span class="math inline">\(FV=PV\,e^{rt}\)</span> แล้วหารทั้งสองข้างด้วย <span class="math inline">\(e^{rt}\)</span></p>
+<p><span class="math display">\[
+\boxed{PV=FV\,e^{-rt}}
+\]</span></p>
+<p><span class="math display">\[
+PV=100{,}000\,e^{-0.05(3)}\approx86{,}070.80
+\]</span></p>
+<p>ตัวคูณ <span class="math inline">\(e^{-0.15}\approx0.860708\)</span> ก็คือ Discount Factor ที่เราเคยเจอใน<a href="../../posts/time-value-of-money/index.html">บทแรก</a> นั่นเอง เงิน 1 บาทที่จะได้รับในอีก 3 ปีมีมูลค่าวันนี้ประมาณ 86 สตางค์</p>
+<p>ลองตรวจคำตอบอีกทางโดยแปลงอัตรา 5% แบบต่อเนื่องเป็น EAR ก่อน แล้วใช้สูตรคิดลดรายปี</p>
+<p><span class="math display">\[
+\frac{100{,}000}{(1+EAR)^3}
+=\frac{100{,}000}{(e^{0.05})^3}
+=100{,}000\,e^{-0.15}
+\]</span></p>
+<p>เราได้มูลค่าปัจจุบันเท่ากันพอดีครับ นี่เป็นจุดที่ผมอยากให้จำจากบทนี้ เวลาเห็นอัตราดอกเบี้ย 5% บนตารางข้อมูล ลองดูต่ออีกนิดว่าเขาใช้วิธีทบต้นแบบไหน ถ้าแปลงอัตราให้ถูกต้อง เราจะคำนวณด้วยสูตรไหนก็ได้มูลค่าเดียวกัน</p>
+<p>ทีนี้ถ้าเปลี่ยนเงื่อนไขเป็นรับเงิน 5,000 บาททุกสิ้นปีตลอด 3 ปี และได้เงินต้นอีก 100,000 บาทคืนพร้อมงวดสุดท้าย เรายังใช้ตัวคูณ 0.860708 กับเงินทั้งหมดได้ไหมครับ?</p>
+<p>บทต่อไปเราจะลองวางกระแสเงินสดแต่ละก้อนลงบนเส้นเวลาแล้วค่อยหาคำตอบกันในเรื่อง <strong>การประเมินมูลค่ากระแสเงินสดหลายงวด</strong></p>
+<p><a href="../../posts/effective-interest-rate/index.html">← บทที่ 2 รู้จัก Nominal Rate และ Effective Annual Rate</a></p>
+<p>อ่านเพิ่มเติมเรื่องลิมิตและดอกเบี้ยทบต้นได้ที่ <a href="https://math.libretexts.org/Courses/University_of_St._Thomas/Math_101%3A_Finite_Mathematics/05%3A_Mathematics_of_Finance/5.01%3A_Interest/5.1.02%3A_Compound_Interest">Mathematics LibreTexts — Compound Interest</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mstanawut06\.github\.io\/applied-analytics-lab\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Applied Analytics Lab · Personal knowledge project</p>
+<div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
